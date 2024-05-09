@@ -1,0 +1,202 @@
+﻿@page
+@model DashCompany.Pages.OutsideCompany.signUpModel
+@{
+    Layout = "~/Pages/Shared/customLayout.cshtml";
+
+}
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign-Up | Dash Company</title>
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-image: url('/res/law.jpg');
+            background-size: cover;
+            background-position: center;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            padding: 40px;
+            border-radius: 4px;
+            text-align: center;
+            background-color: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 36px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 18px;
+            color: #555;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        label {
+            font-weight: 500;
+            color: #333;
+        }
+
+        .form-control {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            opacity: 0.9;
+            transition: opacity 0.3s ease;
+            border-radius: 4px;
+        }
+
+            .btn:hover {
+                opacity: 1;
+            }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .grid-column {
+            grid-column: span 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Sign-Up | Dash Company</h1>
+        <form method="post">
+            <div class="grid">
+                <div class="grid-column">
+                    <div class="form-group">
+                        <label for="firstName">First Name:</label>
+                        <input type="text" class="form-control" placeholder="Enter your First Name">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">E-Mail:</label>
+                        <input type="email" id="email" class="form-control" placeholder="Enter Your Email">
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password:</label>
+                        <input type="password" id="password" class="form-control" placeholder="Enter Your Password">
+                    </div>
+                    <div class="form-group">
+                        <label>#FloorNum:</label>
+                        <input type="text" class="form-control" placeholder="Enter #Num:">
+                    </div>
+                    <div class="form-group">
+                        <label>City:</label>
+                        <input type="text" class="form-control" placeholder="Enter CityName">
+                    </div>
+                </div>
+                <div class="grid-column">
+                    <div class="form-group">
+                        <label for="lastName">Last Name:</label>
+                        <input type="text" class="form-control" placeholder="Enter your LastName">
+                    </div>
+                    <div class="form-group">
+                        <label for="nationalId">National-ID:</label>
+                        <input type="text" class="form-control" placeholder="Enter your NationalID-14">
+                    </div>
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm-Password:</label>
+                        <input type="password" class="form-control" placeholder="Re-Enter your Password">
+                    </div>
+                    <div class="form-group">
+                        <label>#ConstructionNum:</label>
+                        <input type="text" class="form-control" placeholder="Enter #Num:">
+                    </div>
+                    <div class="form-group">
+                        <label>Governorate:</label>
+                        <select class="form-control" id="governorate">
+                            <option value="">Select Governorate</option>
+                            <option value="Alexandria">Alexandria</option>
+                            <option value="Aswan">Aswan</option>
+                            <option value="Asyut">Asyut</option>
+                            <option value="Beheira">Beheira</option>
+                            <option value="Beni Suef">Beni Suef</option>
+                            <option value="Cairo">Cairo</option>
+                            <option value="Dakahlia">Dakahlia</option>
+                            <option value="Damietta">Damietta</option>
+                            <option value="Faiyum">Faiyum</option>
+                            <option value="Gharbia">Gharbia</option>
+                            <option value="Giza">Giza</option>
+                            <option value="Ismailia">Ismailia</option>
+                            <option value="Kafr El Sheikh">Kafr El Sheikh</option>
+                            <option value="Luxor">Luxor</option>
+                            <option value="Matruh">Matruh</option>
+                            <option value="Minya">Minya</option>
+                            <option value="Monufia">Monufia</option>
+                            <option value="North Sinai">North Sinai</option>
+                            <option value="Port Said">Port Said</option>
+                            <option value="Qalyubia">Qalyubia</option>
+                            <option value="Qena">Qena</option>
+                            <option value="Red Sea">Red Sea</option>
+                            <option value="Sharqia">Sharqia</option>
+                            <option value="South Sinai">South Sinai</option>
+                            <option value="Sohag">Sohag</option>
+                            <option value="Tanta">Tanta</option>
+                            <option value="Wadi El Gedid">Wadi El Gedid</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid-column">
+                    <div class="form-group">
+                        <label for="birthDate">Birth Date:</label>
+                        <input type="date" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label for="companyId">Company-ID:</label>
+                        <input type="text" class="form-control" placeholder="Enter The Received ID:">
+                    </div>
+                    <div class="form-group">
+                        <label for="phoneNumber">Phone Number:</label>
+                        <input type="text" class="form-control" placeholder="Enter your PhoneNumber">
+                    </div>
+                    <div class="form-group">
+                        <label>Street:</label>
+                        <input type="text" class="form-control" placeholder="Enter StreetName">
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                <p>Already have an account <a href="/OutsideCompany/login" class="signIn-link">Sign-In</a></p>
+            </div>
+            <button type="submit" class="btn btn-primary">Sign-Up</button>
+        </form>
+    </div>
+</body>
+</html>

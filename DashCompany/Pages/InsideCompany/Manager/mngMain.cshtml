@@ -1,0 +1,119 @@
+﻿@page
+@model DashCompany.Pages.InsideCompany.Manager.mngMainModel
+@{
+	Layout = "~/Pages/Shared/_Layout.cshtml";
+}
+<html>
+<div>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>@ViewData["Title"]</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                background-color: #f0f0f0;
+                margin: 0;
+                padding: 20px;
+            }
+
+            h2 {
+                margin-bottom: 10px;
+                color: #333;
+            }
+
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                margin-bottom: 20px;
+            }
+
+            th, td {
+                padding: 12px;
+                text-align: left;
+                border-bottom: 1px solid #ddd;
+            }
+
+            th {
+                background-color: #007bff;
+                color: #fff;
+                font-weight: bold;
+            }
+
+            tr:nth-child(even) {
+                background-color: #f2f2f2;
+            }
+
+            tr:hover {
+                background-color: #ddd;
+            }
+
+            .search-box {
+                margin-bottom: 20px;
+            }
+
+                .search-box input[type="text"] {
+                    padding: 10px;
+                    border: 1px solid #ccc;
+                    border-radius: 4px;
+                    font-size: 16px;
+                }
+
+                .search-box button {
+                    padding: 10px 20px;
+                    border: none;
+                    background-color: #007bff;
+                    color: #fff;
+                    border-radius: 4px;
+                    font-size: 16px;
+                    cursor: pointer;
+                }
+
+                    .search-box button:hover {
+                        background-color: #0056b3;
+                    }
+        </style>
+    </head>
+    <body>
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search for employee name...">
+            <button onclick="searchEmployee()">Search</button>
+        </div>
+        @* @foreach (var employee in Model.Employees) *@
+        @* { *@
+        @for (int i = 0; i < 3; i++)
+        {
+            <h2>@* @employee. *@Name</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Service</th>
+                        <th>Company Name</th>
+                        <th>Profit</th>
+                        <th>Days Taken</th>
+                        <th>Start Date</th>
+                        <th>End Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @* @foreach (var service in employee.Services) *@
+                    @* { *@
+                    @for (int j = 0; j < 3; j++)
+                    {
+                        <tr>
+                            <td>@* @service. *@ServiceName</td>
+                            <td>@* @service. *@CompanyName</td>
+                            <td>@* @service. *@Profit</td>
+                            <td>@* @service. *@DaysTaken</td>
+                            <td>@* @service. *@StartDate.ToShortDateString()</td>
+                            <td>@* @service. *@EndDate.ToShortDateString()</td>
+                        </tr>
+                    }
+                    @* } *@
+                </tbody>
+            </table>
+        }
+        @* } *@
+    </body>
+</div>
+</html>

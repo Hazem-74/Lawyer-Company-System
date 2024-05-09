@@ -1,0 +1,580 @@
+﻿@page
+@model DashCompany.Pages.InsideCompany.Lawyer.lwyMainModel
+@{
+    ViewData["Title"] = "Tasks";
+    Layout = "~/Pages/Shared/_Layout.cshtml";
+}
+
+<style>
+    /* Style for the card body */
+    .card-body {
+        background-color: #f8f9fa; /* Light gray background */
+        border-radius: 10px; /* Rounded corners */
+        padding: 20px; /* Add some padding */
+    }
+
+    /* Style for the form inputs */
+    .form-control {
+        margin-bottom: 10px; /* Add some space between inputs */
+        border: 1px solid #ced4da; /* Add border */
+        border-radius: 5px; /* Rounded corners for inputs */
+        padding: 8px; /* Add padding */
+    }
+
+    /* Style for the buttons */
+    .btn-primary {
+        background-color: #28a745; /* Green primary color */
+        border: none; /* Remove border */
+        border-radius: 5px; /* Rounded corners */
+        padding: 8px 20px; /* Add padding */
+        color: #fff; /* White text color */
+    }
+
+    /* Style for the checkboxes */
+    .form-check-input {
+        margin-top: 5px; /* Adjust vertical alignment */
+    }
+
+    /* Additional styling for the jumbotron */
+    .jumbotron {
+        background-color: #007bff; /* Blue background color */
+        color: #fff; /* White text color */
+        padding: 20px; /* Add padding */
+        border-radius: 10px; /* Rounded corners */
+        margin-bottom: 20px; /* Add some space at the bottom */
+    }
+
+    /* Additional styling for the subtask titles */
+    .card-title {
+        color: #007bff; /* Blue color for titles */
+        margin-bottom: 15px; /* Add some space at the bottom */
+    }
+</style>
+<!-- Main Task Section -->
+<section class="jumbotron py-3">
+    <h2 class="lead">Main Task 1: Pay Bills</h2>
+    <!-- Add any additional content here -->
+</section>
+
+<!-- Subtask Table -->
+<table class="table">
+    <tr>
+        <!-- Subtask 1 -->
+        <td>
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Subtask 1: Pay Utility Bill</h5>
+                    <form>
+                        <div class="form-row align-items-center">
+                            <div class="col-auto">
+                                <input type="number" class="form-control" placeholder="Amount" id="amount1">
+                            </div>
+                            <div class="col-auto">
+                                <input type="text" class="form-control" placeholder="Location" id="location1">
+                            </div>
+                            <div class="col-auto">
+                                <input type="text" class="form-control" placeholder="Payment Gateway" id="gateway1">
+                            </div>
+                            <div class="col-auto">
+                                <button class="btn btn-primary">Request to Pay Bill</button>
+                            </div>
+                            <div class="col-auto ml-auto">
+                                <div class="form-check">
+                                    <input type="checkbox" class="form-check-input" id="completed1">
+                                    <label class="form-check-label" for="completed1">Completed</label>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </td>
+        <!-- Subtask 2 -->
+        <td>
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Subtask 2: Pay Internet Bill</h5>
+                    <form>
+                        <div class="form-row align-items-center">
+                            <div class="col-auto">
+                                <input type="number" class="form-control" placeholder="Amount" id="amount2">
+                            </div>
+                            <div class="col-auto">
+                                <input type="text" class="form-control" placeholder="Location" id="location2">
+                            </div>
+                            <div class="col-auto">
+                                <input type="text" class="form-control" placeholder="Payment Gateway" id="gateway2">
+                            </div>
+                            <div class="col-auto">
+                                <button class="btn btn-primary">Request to Pay Bill</button>
+                            </div>
+                            <div class="col-auto ml-auto">
+                                <div class="form-check">
+                                    <input type="checkbox" class="form-check-input" id="completed2">
+                                    <label class="form-check-label" for="completed2">Completed</label>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </td>
+        <!-- Subtask 3 -->
+        <td>
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Subtask 3: Pay Phone Bill</h5>
+                    <form>
+                        <div class="form-row align-items-center">
+                            <div class="col-auto">
+                                <input type="number" class="form-control" placeholder="Amount" id="amount2">
+                            </div>
+                            <div class="col-auto">
+                                <input type="text" class="form-control" placeholder="Location" id="location2">
+                            </div>
+                            <div class="col-auto">
+                                <input type="text" class="form-control" placeholder="Payment Gateway" id="gateway2">
+                            </div>
+                            <div class="col-auto">
+                                <button class="btn btn-primary">Request to Pay Bill</button>
+                            </div>
+                            <div class="col-auto ml-auto">
+                                <div class="form-check">
+                                    <input type="checkbox" class="form-check-input" id="completed2">
+                                    <label class="form-check-label" for="completed2">Completed</label>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </td>
+        <!-- Subtask 4 -->
+        <td>
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Subtask 4: Pay Cable Bill</h5>
+                    <form>
+                        <div class="form-row align-items-center">
+                            <div class="col-auto">
+                                <input type="number" class="form-control" placeholder="Amount" id="amount4">
+                            </div>
+                            <div class="col-auto">
+                                <input type="text" class="form-control" placeholder="Location" id="location4">
+                            </div>
+                            <div class="col-auto">
+                                <input type="text" class="form-control" placeholder="Payment Gateway" id="gateway4">
+                            </div>
+                            <div class="col-auto">
+                                <button class="btn btn-primary">Request to Pay Bill</button>
+                            </div>
+                            <div class="col-auto ml-auto">
+                                <div class="form-check">
+                                    <input type="checkbox" class="form-check-input" id="completed4">
+                                    <label class="form-check-label" for="completed4">Completed</label>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </td>
+    </tr>
+</table>
+
+<!-- Main Task Section -->
+<section class="jumbotron py-3">
+    <h2 class="lead">Main Task 2: New Company Lanuch</h2>
+    <!-- Add any additional content here -->
+</section>
+
+<!-- Subtask Table -->
+<table class="table">
+    <tr>
+        <!-- Subtask 1 -->
+        <td>
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Subtask 1: Pay Utility Bill</h5>
+                    <form>
+                        <div class="form-row align-items-center">
+                            <div class="col-auto">
+                                <input type="number" class="form-control" placeholder="Amount" id="amount1">
+                            </div>
+                            <div class="col-auto">
+                                <input type="text" class="form-control" placeholder="Location" id="location1">
+                            </div>
+                            <div class="col-auto">
+                                <input type="text" class="form-control" placeholder="Payment Gateway" id="gateway1">
+                            </div>
+                            <div class="col-auto">
+                                <button class="btn btn-primary">Request to Pay Bill</button>
+                            </div>
+                            <div class="col-auto ml-auto">
+                                <div class="form-check">
+                                    <input type="checkbox" class="form-check-input" id="completed1">
+                                    <label class="form-check-label" for="completed1">Completed</label>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </td>
+        <!-- Subtask 2 -->
+        <td>
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Subtask 2: Pay Internet Bill</h5>
+                    <form>
+                        <div class="form-row align-items-center">
+                            <div class="col-auto">
+                                <input type="number" class="form-control" placeholder="Amount" id="amount2">
+                            </div>
+                            <div class="col-auto">
+                                <input type="text" class="form-control" placeholder="Location" id="location2">
+                            </div>
+                            <div class="col-auto">
+                                <input type="text" class="form-control" placeholder="Payment Gateway" id="gateway2">
+                            </div>
+                            <div class="col-auto">
+                                <button class="btn btn-primary">Request to Pay Bill</button>
+                            </div>
+                            <div class="col-auto ml-auto">
+                                <div class="form-check">
+                                    <input type="checkbox" class="form-check-input" id="completed2">
+                                    <label class="form-check-label" for="completed2">Completed</label>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </td>
+        <!-- Subtask 3 -->
+        <td>
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Subtask 3: Pay Phone Bill</h5>
+                    <form>
+                        <div class="form-row align-items-center">
+                            <div class="col-auto">
+                                <input type="number" class="form-control" placeholder="Amount" id="amount2">
+                            </div>
+                            <div class="col-auto">
+                                <input type="text" class="form-control" placeholder="Location" id="location2">
+                            </div>
+                            <div class="col-auto">
+                                <input type="text" class="form-control" placeholder="Payment Gateway" id="gateway2">
+                            </div>
+                            <div class="col-auto">
+                                <button class="btn btn-primary">Request to Pay Bill</button>
+                            </div>
+                            <div class="col-auto ml-auto">
+                                <div class="form-check">
+                                    <input type="checkbox" class="form-check-input" id="completed2">
+                                    <label class="form-check-label" for="completed2">Completed</label>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </td>
+        <!-- Subtask 4 -->
+        <td>
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Subtask 4: Pay Cable Bill</h5>
+                    <form>
+                        <div class="form-row align-items-center">
+                            <div class="col-auto">
+                                <input type="number" class="form-control" placeholder="Amount" id="amount4">
+                            </div>
+                            <div class="col-auto">
+                                <input type="text" class="form-control" placeholder="Location" id="location4">
+                            </div>
+                            <div class="col-auto">
+                                <input type="text" class="form-control" placeholder="Payment Gateway" id="gateway4">
+                            </div>
+                            <div class="col-auto">
+                                <button class="btn btn-primary">Request to Pay Bill</button>
+                            </div>
+                            <div class="col-auto ml-auto">
+                                <div class="form-check">
+                                    <input type="checkbox" class="form-check-input" id="completed4">
+                                    <label class="form-check-label" for="completed4">Completed</label>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </td>
+    </tr>
+</table>
+
+<!-- Main Task Section -->
+<section class="jumbotron py-3">
+    <h2 class="lead">Main Task 3: Legal Consultation</h2>
+    <!-- Add any additional content here -->
+</section>
+
+<!-- Subtask Table -->
+<table class="table">
+    <tr>
+        <!-- Subtask 1 -->
+        <td>
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Subtask 1: Pay Utility Bill</h5>
+                    <form>
+                        <div class="form-row align-items-center">
+                            <div class="col-auto">
+                                <input type="number" class="form-control" placeholder="Amount" id="amount1">
+                            </div>
+                            <div class="col-auto">
+                                <input type="text" class="form-control" placeholder="Location" id="location1">
+                            </div>
+                            <div class="col-auto">
+                                <input type="text" class="form-control" placeholder="Payment Gateway" id="gateway1">
+                            </div>
+                            <div class="col-auto">
+                                <button class="btn btn-primary">Request to Pay Bill</button>
+                            </div>
+                            <div class="col-auto ml-auto">
+                                <div class="form-check">
+                                    <input type="checkbox" class="form-check-input" id="completed1">
+                                    <label class="form-check-label" for="completed1">Completed</label>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </td>
+        <!-- Subtask 2 -->
+        <td>
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Subtask 2: Pay Internet Bill</h5>
+                    <form>
+                        <div class="form-row align-items-center">
+                            <div class="col-auto">
+                                <input type="number" class="form-control" placeholder="Amount" id="amount2">
+                            </div>
+                            <div class="col-auto">
+                                <input type="text" class="form-control" placeholder="Location" id="location2">
+                            </div>
+                            <div class="col-auto">
+                                <input type="text" class="form-control" placeholder="Payment Gateway" id="gateway2">
+                            </div>
+                            <div class="col-auto">
+                                <button class="btn btn-primary">Request to Pay Bill</button>
+                            </div>
+                            <div class="col-auto ml-auto">
+                                <div class="form-check">
+                                    <input type="checkbox" class="form-check-input" id="completed2">
+                                    <label class="form-check-label" for="completed2">Completed</label>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </td>
+        <!-- Subtask 3 -->
+        <td>
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Subtask 3: Pay Phone Bill</h5>
+                    <form>
+                        <div class="form-row align-items-center">
+                            <div class="col-auto">
+                                <input type="number" class="form-control" placeholder="Amount" id="amount2">
+                            </div>
+                            <div class="col-auto">
+                                <input type="text" class="form-control" placeholder="Location" id="location2">
+                            </div>
+                            <div class="col-auto">
+                                <input type="text" class="form-control" placeholder="Payment Gateway" id="gateway2">
+                            </div>
+                            <div class="col-auto">
+                                <button class="btn btn-primary">Request to Pay Bill</button>
+                            </div>
+                            <div class="col-auto ml-auto">
+                                <div class="form-check">
+                                    <input type="checkbox" class="form-check-input" id="completed2">
+                                    <label class="form-check-label" for="completed2">Completed</label>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </td>
+        <!-- Subtask 4 -->
+        <td>
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Subtask 4: Pay Cable Bill</h5>
+                    <form>
+                        <div class="form-row align-items-center">
+                            <div class="col-auto">
+                                <input type="number" class="form-control" placeholder="Amount" id="amount4">
+                            </div>
+                            <div class="col-auto">
+                                <input type="text" class="form-control" placeholder="Location" id="location4">
+                            </div>
+                            <div class="col-auto">
+                                <input type="text" class="form-control" placeholder="Payment Gateway" id="gateway4">
+                            </div>
+                            <div class="col-auto">
+                                <button class="btn btn-primary">Request to Pay Bill</button>
+                            </div>
+                            <div class="col-auto ml-auto">
+                                <div class="form-check">
+                                    <input type="checkbox" class="form-check-input" id="completed4">
+                                    <label class="form-check-label" for="completed4">Completed</label>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </td>
+    </tr>
+</table>
+
+
+<!-- Main Task Section -->
+<section class="jumbotron py-3">
+    <h2 class="lead">Main Task 4: Make Ammedments</h2>
+    <!-- Add any additional content here -->
+</section>
+
+<!-- Subtask Table -->
+<table class="table">
+    <tr>
+        <!-- Subtask 1 -->
+        <td>
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Subtask 1: Pay Utility Bill</h5>
+                    <form>
+                        <div class="form-row align-items-center">
+                            <div class="col-auto">
+                                <input type="number" class="form-control" placeholder="Amount" id="amount1">
+                            </div>
+                            <div class="col-auto">
+                                <input type="text" class="form-control" placeholder="Location" id="location1">
+                            </div>
+                            <div class="col-auto">
+                                <input type="text" class="form-control" placeholder="Payment Gateway" id="gateway1">
+                            </div>
+                            <div class="col-auto">
+                                <button class="btn btn-primary">Request to Pay Bill</button>
+                            </div>
+                            <div class="col-auto ml-auto">
+                                <div class="form-check">
+                                    <input type="checkbox" class="form-check-input" id="completed1">
+                                    <label class="form-check-label" for="completed1">Completed</label>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </td>
+        <!-- Subtask 2 -->
+        <td>
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Subtask 2: Pay Internet Bill</h5>
+                    <form>
+                        <div class="form-row align-items-center">
+                            <div class="col-auto">
+                                <input type="number" class="form-control" placeholder="Amount" id="amount2">
+                            </div>
+                            <div class="col-auto">
+                                <input type="text" class="form-control" placeholder="Location" id="location2">
+                            </div>
+                            <div class="col-auto">
+                                <input type="text" class="form-control" placeholder="Payment Gateway" id="gateway2">
+                            </div>
+                            <div class="col-auto">
+                                <button class="btn btn-primary">Request to Pay Bill</button>
+                            </div>
+                            <div class="col-auto ml-auto">
+                                <div class="form-check">
+                                    <input type="checkbox" class="form-check-input" id="completed2">
+                                    <label class="form-check-label" for="completed2">Completed</label>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </td>
+        <!-- Subtask 3 -->
+        <td>
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Subtask 3: Pay Phone Bill</h5>
+                    <form>
+                        <div class="form-row align-items-center">
+                            <div class="col-auto">
+                                <input type="number" class="form-control" placeholder="Amount" id="amount2">
+                            </div>
+                            <div class="col-auto">
+                                <input type="text" class="form-control" placeholder="Location" id="location2">
+                            </div>
+                            <div class="col-auto">
+                                <input type="text" class="form-control" placeholder="Payment Gateway" id="gateway2">
+                            </div>
+                            <div class="col-auto">
+                                <button class="btn btn-primary">Request to Pay Bill</button>
+                            </div>
+                            <div class="col-auto ml-auto">
+                                <div class="form-check">
+                                    <input type="checkbox" class="form-check-input" id="completed2">
+                                    <label class="form-check-label" for="completed2">Completed</label>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </td>
+        <!-- Subtask 4 -->
+        <td>
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Subtask 4: Pay Cable Bill</h5>
+                    <form>
+                        <div class="form-row align-items-center">
+                            <div class="col-auto">
+                                <input type="number" class="form-control" placeholder="Amount" id="amount4">
+                            </div>
+                            <div class="col-auto">
+                                <input type="text" class="form-control" placeholder="Location" id="location4">
+                            </div>
+                            <div class="col-auto">
+                                <input type="text" class="form-control" placeholder="Payment Gateway" id="gateway4">
+                            </div>
+                            <div class="col-auto">
+                                <button class="btn btn-primary">Request to Pay Bill</button>
+                            </div>
+                            <div class="col-auto ml-auto">
+                                <div class="form-check">
+                                    <input type="checkbox" class="form-check-input" id="completed4">
+                                    <label class="form-check-label" for="completed4">Completed</label>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </td>
+    </tr>
+</table>

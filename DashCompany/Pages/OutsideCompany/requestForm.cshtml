@@ -1,0 +1,110 @@
+﻿@page
+@model DashCompany.Pages.OutsideCompany.requestFormModel
+@{
+    ViewData["Title"] = "User Information Form";
+    Layout = "~/Pages/Shared/customLayout.cshtml";
+}
+<div>
+    <head>
+
+        <title>Information Form</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                background-image: url('/res/form.jpg');
+                background-size: cover;
+                background-repeat: no-repeat;
+                margin: 0;
+                padding: 20px;
+            }
+
+            form {
+                max-width: 600px;
+                margin: 0 auto;
+                background-color: rgba(255, 255, 255, 0.7); /* Adjust alpha value for transparency */
+                border-radius: 8px;
+                box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+                padding: 40px;
+            }
+
+            h2 {
+                margin-bottom: 20px;
+                color: #333;
+            }
+
+            /*             label {
+                            display: block;
+                            margin-bottom: 10px;
+                            color: #333;
+                        } */
+
+            input[type="text"],
+            select {
+                width: 100%;
+                padding: 10px;
+                margin-bottom: 20px;
+                border: 1px solid #ccc;
+                border-radius: 4px;
+                font-size: 16px;
+            }
+
+            button {
+                background-color: #6C522E;
+                color: #fff;
+                padding: 12px 20px;
+                border: none;
+                border-radius: 4px;
+                font-size: 16px;
+                cursor: pointer;
+            }
+
+                button:hover {
+                    background-color: #B8996F;
+                }
+
+        </style>
+    </head>
+    <body>
+        <form method="post">
+            <h2>Information Form</h2>
+
+            <div class="form-floating mb-3">
+                <input type="text" id="type" class="form-control" placeholder="hi" name="type" required />
+                <label for="type">Company Type:</label>
+            </div>
+
+            <div class="form-floating mb-3">
+                <input type="text" id="foreignContribution" name="foreignContribution" class="form-control" placeholder="hi" required />
+                <label for="foreignContribution">Foreign Contribution Percent:</label>
+            </div>
+
+            <div class="form-floating mb-3">
+                <input type="text" id="companyStatusDirectors" name="companyStatusDirectors" class="form-control" placeholder="hi" required />
+                <label for="companyStatusDirectors">Company Status Directors:</label>
+            </div>
+
+            <div class="form-floating mb-3">
+                <input type="text" id="boardStatus" name="boardStatus" class="form-control" placeholder="hi" required />
+                <label for="boardStatus">Board Status:</label>
+            </div>
+
+            <div class="form-floating mb-3">
+                <input type="text" id="commercialRecordHistory" name="commercialRecordHistory" class="form-control" placeholder="hi" required />
+                <label for="commercialRecordHistory">Commercial Record History:</label>
+            </div>
+
+            <div class="form-floating">
+                <select class="form-select" id="Service" aria-label="Choose a Service:">
+                    <option selected>Open this select menu</option>
+                    <option value="task1">Service 1</option>
+                    <option value="task2">Service 2</option>
+                    <option value="task3">Service 3</option>
+                </select>
+                <label for="floatingSelect">Choose a Service:</label>
+            </div>
+
+            <button type="submit">Submit</button>
+        </form>
+    </body>
+
+</div>
