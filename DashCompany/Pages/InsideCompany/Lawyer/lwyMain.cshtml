@@ -2,7 +2,7 @@
 @model DashCompany.Pages.InsideCompany.Lawyer.lwyMainModel
 @{
     ViewData["Title"] = "Tasks";
-    Layout = "~/Pages/Shared/_Layout.cshtml";
+    Layout = "~/Pages/Shared/customLayout.cshtml";
 }
 
 <style>
@@ -50,6 +50,17 @@
         margin-bottom: 15px; /* Add some space at the bottom */
     }
 </style>
+<div class="container">
+    <div class="bg-light">
+        <form method="get"></form>
+        <h1 class="display-4">Welcome, @Model.Fname @Model.Lname !!</h1> <br>
+    </div>
+    <div>
+        <form method="post">
+            <button type="submit" class="btn btn-outline-dark" asp-page-handler="Forget">Log out</button>
+        </form>
+    </div>
+</div>
 <!-- Main Task Section -->
 <section class="jumbotron py-3">
     <h2 class="lead">Main Task 1: Pay Bills</h2>
