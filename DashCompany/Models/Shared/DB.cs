@@ -331,11 +331,141 @@ namespace DashCompany.Models.Shared
             }
             return dt;
         }
+        public DataTable SearchBills(string searchTerm)
+        {
+            DataTable dt = new DataTable();
+            string query = @"SELECT
+                        B.Bill_Id,
+                        S.subTaskName AS Subtask,
+                        C.cName AS ClientName,
+                        B.Amount,
+                        B.Payment_Location,
+                        B.Payment_Gateway,
+                        E.Fname + ' ' + E.Lname AS LawyerName,
+                        B.[Date],
+                        B.[Status]
+                    FROM
+                        Bill AS B
+                    INNER JOIN
+                        SubTask AS S ON S.sBill_Id = B.Bill_Id
+                    INNER JOIN
+                        Client_Company AS C ON C.cEmail = B.bClientEmail
+                    INNER JOIN
+                        WORKS_ON AS W ON W.wTask_Id = S.subTask_Id
+                    INNER JOIN
+                        Employee AS E ON E.CompanyId = W.wCompanyId
+                    WHERE
+                        B.Bill_Id LIKE @searchTerm OR
+                        S.subTaskName LIKE @searchTerm OR
+                        C.cName LIKE @searchTerm OR
+                        E.Fname + ' ' + E.Lname LIKE @searchTerm";
+
+            try
+            {
+                con.Open();
+                SqlCommand cmd = new SqlCommand(query, con);
+                cmd.Parameters.AddWithValue("@searchTerm", "%" + searchTerm + "%");
+                dt.Load(cmd.ExecuteReader());
+            }
+            catch (SqlException ex)
+            {
+                // Handle exception
+            }
+            finally
+            {
+                con.Close();
+            }
+
+            return dt;
+        }
+
+        public DataTable AccSearchDates(string searchTerm)
+        {
+            DataTable dt = new DataTable();
+            string query = @"SELECT
+        B.Bill_Id,
+        C.cName AS ClientName,
+        B.Amount,
+        B.Payment_Location,
+        B.Payment_Gateway,
+        B.[Date]
+    FROM
+        Bill AS B
+    INNER JOIN
+        SubTask AS S ON S.sBill_Id = B.Bill_Id
+    INNER JOIN
+        Client_Company AS C ON C.cEmail = B.bClientEmail
+    WHERE
+        (B.Bill_Id LIKE @searchTerm OR
+        C.cName LIKE @searchTerm)
+        OR B.[Status] LIKE @searchTerm
+        OR B.Payment_Location LIKE @searchTerm OR
+		B.[Date] LIKE cast (@DATE as date) OR
+        CAST(B.Amount AS varchar) LIKE @searchTerm;";
+
+            try
+            {
+                con.Open();
+                SqlCommand cmd = new SqlCommand(query, con);
+                cmd.Parameters.AddWithValue("@searchTerm", "%" + searchTerm + "%");
+                cmd.Parameters.AddWithValue("@DATE", searchTerm);
+                dt.Load(cmd.ExecuteReader());
+            }
+            catch (SqlException ex)
+            {
+                // Handle exception
+            }
+            finally
+            {
+                con.Close();
+            }
+            return dt;
+        }
+
+        public DataTable AccSearchBills(string searchTerm)
+        {
+            DataTable dt = new DataTable();
+            string query = @"SELECT
+        B.Bill_Id,
+        C.cName AS ClientName,
+        B.Amount,
+        B.Payment_Location,
+        B.Payment_Gateway,
+        B.[Date]
+    FROM
+        Bill AS B
+    INNER JOIN
+        SubTask AS S ON S.sBill_Id = B.Bill_Id
+    INNER JOIN
+        Client_Company AS C ON C.cEmail = B.bClientEmail
+    WHERE
+        (B.Bill_Id LIKE @searchTerm OR
+        C.cName LIKE @searchTerm)
+        OR B.[Status] LIKE @searchTerm
+        OR B.Payment_Location LIKE @searchTerm;";
+            try
+            {
+                con.Open();
+                SqlCommand cmd = new SqlCommand(query, con);
+                cmd.Parameters.AddWithValue("@searchTerm", "%" + searchTerm + "%");
+                dt.Load(cmd.ExecuteReader());
+            }
+            catch (SqlException ex)
+            {
+                // Handle exception
+            }
+            finally
+            {
+                con.Close();
+            }
+            return dt;
+        }
+
 
         public DataTable retrievePendingBills()
         {
             DataTable dt = new DataTable();
-            string query = "SELECT\r\n    B.Bill_Id,\r\n    S.subTaskName AS Subtask,\r\n    C.cName AS ClientName,\r\n    B.Amount,\r\n    B.Payment_Location,\r\n    B.Payment_Gateway,\r\n    P.pCompanyId AS LawyerId,\r\n    B.[Date]\r\n   FROM\r\n    Bill AS B\r\nINNER JOIN\r\n    SubTask AS S ON S.sBill_Id = B.Bill_Id\r\nINNER JOIN\r\n    Client_Company AS C ON C.cEmail = B.bClientEmail\r\nINNER JOIN\r\n    PAYS AS P ON P.pBill_Id = B.Bill_Id\r\nWHERE\r\n    B.[Status] = 'pending'";
+            string query = "SELECT distinct\r\n    B.Bill_Id,\r\n    S.subTaskName AS Subtask,\r\n    C.cName AS ClientName,\r\n    B.Amount,\r\n    B.Payment_Location,\r\n    B.Payment_Gateway,\r\n\t(E.Fname +' '+ E.Lname)as [Lawyer Name],\r\n    B.[Date]\r\nFROM\r\n    Bill AS B\r\nINNER JOIN\r\n    SubTask AS S ON S.sBill_Id = B.Bill_Id\r\nINNER JOIN\r\n    Client_Company AS C ON C.cEmail = B.bClientEmail\r\nINNER JOIN\r\n    SubTask AS st ON st.sBill_Id = B.Bill_Id\r\nINNER JOIN\r\n\tWORKS_ON as W on w.wTask_Id = st.subTask_Id\r\nINNER JOIN\r\n\tEmployee as E on E.CompanyId = W.wCompanyId\r\nWHERE\r\n    B.[Status]  LIKE 'pending'";
             try
             {
                 con.Open();
@@ -352,10 +482,51 @@ namespace DashCompany.Models.Shared
             return dt;
         }
 
+        public DataTable retrieveAccPendingBills()
+        {
+            DataTable dt = new DataTable();
+            string query = "SELECT\r\n    B.Bill_Id,\r\n    C.cName AS ClientName,\r\n    B.Amount,\r\n    B.Payment_Location,\r\n    B.Payment_Gateway,\r\n    B.[Date]\r\nFROM\r\n    Bill AS B\r\nINNER JOIN\r\n    SubTask AS S ON S.sBill_Id = B.Bill_Id\r\nINNER JOIN\r\n    Client_Company AS C ON C.cEmail = B.bClientEmail\r\nWHERE\r\n    B.[Status]  LIKE 'pending'\r\nORDER BY\r\n\tB.[Date] desc;";
+            try
+            {
+                con.Open();
+                SqlCommand cmd = new SqlCommand(query, con);
+                dt.Load(cmd.ExecuteReader());
+            }
+            catch (SqlException ex)
+            {
+            }
+            finally
+            {
+                con.Close();
+            }
+            return dt;
+        }
+
+
         public DataTable retrieveBillsHistory()
         {
             DataTable dt = new DataTable();
-            string query = "SELECT\r\n    B.Bill_Id,\r\n    S.subTaskName AS Subtask,\r\n    C.cName AS ClientName,\r\n    B.Amount,\r\n    B.Payment_Location,\r\n    B.Payment_Gateway,\r\n\t(E.Fname +' '+ E.Lname)as [Lawyer Name],\r\n    B.[Date],\r\nB.[Status]\r\nFROM\r\n    Bill AS B\r\nINNER JOIN\r\n    SubTask AS S ON S.sBill_Id = B.Bill_Id\r\nINNER JOIN\r\n    Client_Company AS C ON C.cEmail = B.bClientEmail\r\nINNER JOIN\r\n    SubTask AS st ON st.sBill_Id = B.Bill_Id\r\nINNER JOIN\r\n\tWORKS_ON as W on w.wTask_Id = st.subTask_Id\r\nINNER JOIN\r\n\tEmployee as E on E.CompanyId = W.wCompanyId\r\nWHERE\r\n    B.[Status] NOT LIKE 'pending' ORDER BY\r\n\tB.[Date] desc";
+            string query = "SELECT distinct \r\n    B.Bill_Id,\r\n    S.subTaskName AS Subtask,\r\n    C.cName AS ClientName,\r\n    B.Amount,\r\n    B.Payment_Location,\r\n    B.Payment_Gateway,\r\n\t(E.Fname +' '+ E.Lname)as [Lawyer Name],\r\n    B.[Date],\r\nB.[Status]\r\nFROM\r\n    Bill AS B\r\nINNER JOIN\r\n    SubTask AS S ON S.sBill_Id = B.Bill_Id\r\nINNER JOIN\r\n    Client_Company AS C ON C.cEmail = B.bClientEmail\r\nINNER JOIN\r\n    SubTask AS st ON st.sBill_Id = B.Bill_Id\r\nINNER JOIN\r\n\tWORKS_ON as W on w.wTask_Id = st.subTask_Id\r\nINNER JOIN\r\n\tEmployee as E on E.CompanyId = W.wCompanyId\r\nWHERE\r\n    B.[Status] NOT LIKE 'pending' ORDER BY\r\n\tB.[Date] desc";
+            try
+            {
+                con.Open();
+                SqlCommand cmd = new SqlCommand(query, con);
+                dt.Load(cmd.ExecuteReader());
+            }
+            catch (SqlException ex)
+            {
+            }
+            finally
+            {
+                con.Close();
+            }
+            return dt;
+        }
+
+        public DataTable retrieveAccBillsHistory()
+        {
+            DataTable dt = new DataTable();
+            string query = "SELECT\r\n    B.Bill_Id,\r\n    C.cName AS ClientName,\r\n    B.Amount,\r\n    B.Payment_Location,\r\n    B.Payment_Gateway,\r\n    B.[Date]\r\nFROM\r\n    Bill AS B\r\nINNER JOIN\r\n    SubTask AS S ON S.sBill_Id = B.Bill_Id\r\nINNER JOIN\r\n    Client_Company AS C ON C.cEmail = B.bClientEmail\r\nWHERE\r\n    B.[Status]  NOT LIKE 'pending'\r\nORDER BY\r\n\tB.[Date] desc;";
             try
             {
                 con.Open();

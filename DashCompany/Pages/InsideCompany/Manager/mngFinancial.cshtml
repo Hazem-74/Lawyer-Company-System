@@ -5,25 +5,70 @@
     Layout = "~/Pages/Shared/_Layout.cshtml";
 }
 
-<html>
 <div class="container mt-5">
     <h1 class="text-center mb-4">Financial Report</h1>
 
     <div class="row mt-4 justify-content-end">
         <div class="col-md-6 text-right">
             <h2>Search Bills</h2>
-            <div class="input-group input-group-sm w-50">
-                <input type="text" class="form-control form-control-sm" placeholder="Search...">
-                <div class="input-group-append">
-                    <button class="btn btn-outline-secondary btn-xs" type="button">Search</button>
+            <form method="get">
+                <div class="input-group input-group-sm w-50">
+                    <input type="text" class="form-control form-control-sm" name="searchTerm" placeholder="Search..." value="@Model.SearchTerm">
+                    <div class="input-group-append">
+                        <button class="btn btn-outline-secondary btn-xs" type="submit">Search</button>
+                    </div>
                 </div>
-            </div>
+            </form>
+
         </div>
     </div>
 
+    @if (Model.SearchResults != null && Model.SearchResults.Rows.Count > 0)
+    {
+        <div class="row mt-4">
+            <div class="col-md-12">
+                <h2>Search Results for "@Model.SearchTerm"</h2>
+                <table class="table table-striped table-hover">
+                    <thead>
+                        <tr>
+                            <th>Bill #</th>
+                            <th>Subtask</th>
+                            <th>Client</th>
+                            <th>Amount</th>
+                            <th>Payment Location</th>
+                            <th>Payment Gateway</th>
+                            <th>Lawyer</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (int i = 0; i < Model.SearchResults.Rows.Count; i++)
+                        {
+                            <tr>
+                                @for (int j = 0; j < Model.SearchResults.Columns.Count; j++)
+                                {
+                                    <td>@Model.SearchResults.Rows[i][j]</td>
+                                }
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+    else if (!string.IsNullOrEmpty(Model.SearchTerm))
+    {
+        <div class="row mt-4">
+            <div class="col-md-12">
+                <p>No results found for "@Model.SearchTerm".</p>
+            </div>
+        </div>
+    }
+
     <div class="row">
         <div class="col-md-12">
-            <h2> Pending Bills</h2>
+            <h2>Pending Bills</h2>
             <table class="table table-striped table-hover">
                 <thead>
                     <tr>
@@ -46,12 +91,14 @@
                             {
                                 <td>@Model.MFt.Rows[i][j]</td>
                             }
-                            <form method="post" asp-route-billId=@Model.MFt.Rows[i][0]>
                             <td>
-                                <button class="btn btn-success btn-sm" asp-route-id=1 onclick="acceptBill(@i)">Accept</button>
-                                <button class="btn btn-danger btn-sm" asp-route-id=2 onclick="rejectBill(@i)">Reject</button>
+                                <form method="post" asp-page-handler="AcceptBill" asp-route-billId="@Model.MFt.Rows[i][0]">
+                                    <button class="btn btn-success btn-sm" type="submit">Accept</button>
+                                </form>
+                                <form method="post" asp-page-handler="RejectBill" asp-route-billId="@Model.MFt.Rows[i][0]">
+                                    <button class="btn btn-danger btn-sm" type="submit">Reject</button>
+                                </form>
                             </td>
-                            </form>
                         </tr>
                     }
                 </tbody>
@@ -61,7 +108,7 @@
 
     <div class="row mt-4">
         <div class="col-md-12">
-            <h2> Bills History</h2>
+            <h2>Bills History</h2>
             <table class="table table-striped table-hover">
                 <thead>
                     <tr>
@@ -90,5 +137,6 @@
             </table>
         </div>
     </div>
+
+    
 </div>
-</html>

@@ -1,5 +1,4 @@
 using DashCompany.Models.Shared;
-using DashCompany.Pages.InsideCompany.Manager;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using System.Data;
@@ -9,63 +8,34 @@ namespace DashCompany.Pages.InsideCompany.Accountant
     public class accMainModel : PageModel
     {
         [BindProperty(SupportsGet = true)]
-        public string Fname { get; set; }
-
-        [BindProperty(SupportsGet = true)]
-        public string Lname { get; set; }
-
-        [BindProperty(SupportsGet = true)]
-        public string companyId { get; set; }
-
-
+        public string SearchTerm { get; set; }
+        public DataTable SearchResults { get; set; }
         public DataTable MFt { get; set; }
         public DataTable MFt2 { get; set; }
         private readonly DB db;
 
-
-        public accMainModel(ILogger<accMainModel> logger, DB db)
+        public accMainModel(DB db)
         {
             this.db = db;
         }
 
-        public IActionResult OnGet()
+        public void OnGet(string searchTerm)
         {
-            if (string.IsNullOrEmpty(HttpContext.Session.GetString("companyId")))
-            {
-                return RedirectToPage("/OutsideCompany/login");
-            }
-            else
-            {
-                companyId = HttpContext.Session.GetString("companyId")!;
-                Fname = HttpContext.Session.GetString("firstName")!;
-                Lname = HttpContext.Session.GetString("lastName")!;
-                MFt = db.retrievePendingBills();
-                MFt2 = db.retrieveBillsHistory();
+            MFt = db.retrieveAccPendingBills();
+            MFt2 = db.retrieveAccBillsHistory();
 
-                return Page();
+            if (!string.IsNullOrEmpty(searchTerm))
+            {
+                SearchTerm = searchTerm;
+                SearchResults = db.AccSearchDates(searchTerm);
+                if (SearchResults == null || SearchResults.Rows.Count <= 0)
+                {
+                    SearchResults = db.AccSearchBills(searchTerm);
+                }
             }
+
         }
 
-        public IActionResult OnPost(int id, int billId)
-        {
-            if (id == 1)
-            {
-                db.acceptBill(billId);
-            }
-            else if (id == 2)
-            {
-                db.rejectBill(billId);
-            }
-
-
-            return Page();
-        }
-        public IActionResult OnPostForget()
-        {
-            HttpContext.Session.SetString("companyId", string.Empty);
-            HttpContext.Session.SetString("firstName", string.Empty);
-            HttpContext.Session.SetString("lastName", string.Empty);
-            return RedirectToPage("/OutsideCompany/login");
-        }
+        
     }
 }
