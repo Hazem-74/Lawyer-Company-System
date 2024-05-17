@@ -69,39 +69,64 @@
             <h2>Information Form</h2>
 
             <div class="form-floating mb-3">
-                <input type="text" id="type" class="form-control" placeholder="hi" name="type" required />
+                <input type="text" id="type" class="form-control" placeholder="hi" asp-for="@Model.Address" required />
+                <label for="type">Address:</label>
+            </div>
+
+            <div class="form-floating mb-3">
+                <input type="text" id="type" class="form-control" placeholder="hi" asp-for="@Model.PhoneNumber" required />
+                <label for="type">PhoneNumber:</label>
+            </div>
+
+            <div class="form-floating mb-3">
+                <input type="text" id="type" class="form-control" placeholder="hi" asp-for="@Model.Company_Name" required />
+                <label for="type">Company Name:</label>
+            </div>
+
+            <div class="form-floating mb-3">
+                <input type="text" id="type" class="form-control" placeholder="hi" asp-for="@Model.Company_Email" required />
+                <label for="type">Company Email:</label>
+            </div>
+
+            <div class="form-floating mb-3">
+                <input type="text" id="type" class="form-control" placeholder="hi" asp-for="@Model.Commercial_Office_Name" required />
+                <label for="type">Commercial Office Name:</label>
+            </div>
+
+            <div class="form-floating mb-3">
+                <input type="text" id="type" class="form-control" placeholder="hi" asp-for="@Model.Company_Type" required />
                 <label for="type">Company Type:</label>
             </div>
 
             <div class="form-floating mb-3">
-                <input type="text" id="foreignContribution" name="foreignContribution" class="form-control" placeholder="hi" required />
+                <input type="text" id="foreignContribution" class="form-control" placeholder="hi" asp-for="@Model.Foreign_Contribution_Percent" required />
                 <label for="foreignContribution">Foreign Contribution Percent:</label>
             </div>
 
             <div class="form-floating mb-3">
-                <input type="text" id="companyStatusDirectors" name="companyStatusDirectors" class="form-control" placeholder="hi" required />
+                <input type="text" id="companyStatusDirectors" class="form-control" placeholder="hi" asp-for="@Model.Company_Status_Directors" required />
                 <label for="companyStatusDirectors">Company Status Directors:</label>
             </div>
 
             <div class="form-floating mb-3">
-                <input type="text" id="boardStatus" name="boardStatus" class="form-control" placeholder="hi" required />
+                <input type="text" id="boardStatus" class="form-control" placeholder="hi" asp-for="@Model.Board_Status" required />
                 <label for="boardStatus">Board Status:</label>
             </div>
 
             <div class="form-floating mb-3">
-                <input type="text" id="commercialRecordHistory" name="commercialRecordHistory" class="form-control" placeholder="hi" required />
+                <input type="text" id="commercialRecordHistory" class="form-control" placeholder="hi" asp-for="@Model.Commercial_Record_History" required />
                 <label for="commercialRecordHistory">Commercial Record History:</label>
             </div>
 
-            <div class="form-floating">
-                <select class="form-select" id="Service" aria-label="Choose a Service:">
-                    <option selected>Open this select menu</option>
-                    <option value="task1">Service 1</option>
-                    <option value="task2">Service 2</option>
-                    <option value="task3">Service 3</option>
-                </select>
-                <label for="floatingSelect">Choose a Service:</label>
-            </div>
+            @*             <div class="form-floating">
+            <select class="form-select" id="Service"  aria-label=" Choose a Service:">
+            <option selected>Open this select menu</option>
+            <option value="task1">Service 1</option>
+            <option value="task2">Service 2</option>
+            <option value="task3">Service 3</option>
+            </select>
+            <label for="floatingSelect">Choose a Service:</label>
+            </div>  *@
 
             <button type="submit">Submit</button>
         </form>
