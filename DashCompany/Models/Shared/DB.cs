@@ -12,37 +12,120 @@ namespace DashCompany.Models.Shared
         public SqlConnection con { get; set; }
         public DB()
         {
-            string conStr = "Data Source=desktop-rhbpk2l;Initial Catalog=Test9;Integrated Security=True";
+            string conStr = "Data Source=LAPTOP-T1233ON9\\MSSQLSERVER01;Initial Catalog=Test8;Integrated Security=True";
             con = new SqlConnection(conStr);
         }
 
-        public Dictionary<string,int> getFavouriteCodeEditors()
+        // Getter for Company Id (Login page)
+        public string getCmpId(string email)
         {
-            Dictionary<string, int> labelsAndCounts = new Dictionary<string, int>();
+            string id = null;
+            string Q = "SELECT Employee.CompanyId FROM [User], Employee " +
+                "WHERE [User].Email = Employee.eEmail AND Email = @email";
 
+
+            SqlCommand cmd = new SqlCommand(Q, con);
+
+            cmd.Parameters.AddWithValue("@email", email);
             try
             {
                 con.Open();
-
-                string query = "select code_editor, count(code_editor) as count from student_info group by code_editor";
-
-                SqlCommand cmd = new SqlCommand(query, con);
-
-                SqlDataReader sdr = cmd.ExecuteReader();
-
-                // store labels and counts inside the dictionary
-                while (sdr.Read())
+                object result = cmd.ExecuteScalar();
+                if (result != null)
                 {
-                    labelsAndCounts.Add(sdr["code_editor"].ToString(), (int)sdr["count"]);
+                    id = result.ToString();
                 }
             }
-            catch (Exception e)
-            {
-                throw e;
-            }
-            finally { con.Close(); }
+            catch (SqlException ex) { }
 
-            return labelsAndCounts;
+            finally
+            {
+                con.Close();
+            }
+            return id;
+        }
+        // Getter for FirstName (Login page)
+        public string getFName(string email)
+        {
+            string firstName = null;
+            string Q = "SELECT Employee.Fname FROM [User], Employee " +
+                "WHERE [User].Email = Employee.eEmail AND Email = @email";
+
+
+            SqlCommand cmd = new SqlCommand(Q, con);
+
+            cmd.Parameters.AddWithValue("@email", email);
+            try
+            {
+                con.Open();
+                object result = cmd.ExecuteScalar();
+                if (result != null)
+                {
+                    firstName = result.ToString();
+                }
+            }
+            catch (SqlException ex) { }
+
+            finally
+            {
+                con.Close();
+            }
+            return firstName;
+        }
+        // Getter for LastName (Login page)
+        public string getLName(string email)
+        {
+            string lastName = null;
+            string Q = "SELECT Employee.Lname FROM [User], Employee " +
+                "WHERE [User].Email = Employee.eEmail AND Email = @email";
+
+
+            SqlCommand cmd = new SqlCommand(Q, con);
+
+            cmd.Parameters.AddWithValue("@email", email);
+            try
+            {
+                con.Open();
+                object result = cmd.ExecuteScalar();
+                if (result != null)
+                {
+                    lastName = result.ToString();
+                }
+            }
+            catch (SqlException ex) { }
+
+            finally
+            {
+                con.Close();
+            }
+            return lastName;
+        }
+        // Getter for Password (Login page)
+        public string getRefrencedPass(string email)
+        {
+            string password = null;
+            string Q = "SELECT Employee.password FROM [User], Employee " +
+                "WHERE [User].Email = Employee.eEmail AND Email = @email";
+
+            SqlCommand cmd = new SqlCommand(Q, con);
+
+            cmd.Parameters.AddWithValue("@email", email);
+            try
+            {
+                con.Open();
+                object result = cmd.ExecuteScalar();
+                if (result != null)
+                {
+                    password = result.ToString();
+                }
+            }
+            catch (SqlException ex) { }
+
+            finally
+            {
+                con.Close();
+            }
+            return password;
         }
 
         //Insert data in bill

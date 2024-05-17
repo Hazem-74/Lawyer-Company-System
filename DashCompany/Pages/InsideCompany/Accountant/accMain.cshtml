@@ -1,9 +1,20 @@
 ﻿@page
 @model DashCompany.Pages.InsideCompany.Accountant.accMainModel
 @{
-    Layout = "~/Pages/Shared/_Layout.cshtml";
+    Layout = "~/Pages/Shared/customLayout.cshtml";
 }
 <html>
+<div class="container">
+    <div class="bg-light">
+        <form method="get"></form>
+        <h1 class="display-4">Welcome, @Model.Fname @Model.Lname !!</h1> <br>
+    </div>
+    <div>
+        <form method="post">
+            <button type="submit" class="btn btn-outline-dark" asp-page-handler="Forget">Log out</button>
+        </form>
+    </div>
+</div>
 <div class="container mt-5">
     <h1 class="text-center mb-4">Financial Report</h1>
 

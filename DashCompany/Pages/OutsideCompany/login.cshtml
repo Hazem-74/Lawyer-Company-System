@@ -93,14 +93,14 @@
         <form method="post">
             <div class="form-group">
                 <label for="email">E-Mail:</label>
-                <input type="email" id="email" class="form-control" placeholder="Enter Your Email">
+                <input type="email" id="email" asp-for="@Model.user.email" asp-rout class="form-control" placeholder="Enter Your Email">
+                <span asp-validation-for="@Model.user.email" class="text-danger"></span>
+
             </div>
             <div class="form-group">
                 <label for="password">Password:</label>
-                <input type="password" id="password" class="form-control" placeholder="Enter Your Password">
-            </div>
-            <div class="form-group">
-                <p>Don't have an account? <a href="/OutsideCompany/signUp" class="signup-link">Sign-Up</a></p>
+                <input type="password" id="password" asp-for="@Model.user.password" class="form-control" placeholder="Enter Your Password">
+                <span asp-validation-for="@Model.user.password" class="text-danger"></span>
             </div>
             <button type="submit" class="btn btn-primary">Sign-In</button>
         </form>

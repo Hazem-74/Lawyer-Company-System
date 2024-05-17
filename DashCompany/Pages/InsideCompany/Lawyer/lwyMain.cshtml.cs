@@ -1,8 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using System.Data.SqlClient;
-using DashCompany.Models.Shared;
-using System.Data;
+using System.ComponentModel.Design;
+using System.Xml.Linq;
 
 
 namespace DashCompany.Pages.InsideCompany.Lawyer
@@ -10,40 +9,36 @@ namespace DashCompany.Pages.InsideCompany.Lawyer
     [BindProperties(SupportsGet = true)]
     public class lwyMainModel : PageModel
     {
-        public string paymentGateway { get; set; }
-        public string PaymentLocation { get; set; }
-        public int amount { get; set; }
+        [BindProperty(SupportsGet = true)]
+        public string Fname { get; set; }
 
-        private readonly DB db;
-        public DataTable dt { get; set; }
-        public int countOfServices { get; set; }
-        public DataTable[] dataTables { get; set; }
+        [BindProperty(SupportsGet = true)]
+        public string Lname { get; set; }
 
+        [BindProperty(SupportsGet = true)]
+        public string companyId { get; set; }
 
-        public lwyMainModel(ILogger<lwyMainModel> logger, DB db)
+        public IActionResult OnGet()
         {
-            this.db = db;
-        }
-
-
-        public void OnGet(string name)
-        {
-            dt = db.retrieveServices("Lw003");
-            countOfServices = dt.Rows.Count;
-            dataTables = new DataTable[countOfServices];
-            for (int i = 0; i < countOfServices; i++)
+            if (string.IsNullOrEmpty(HttpContext.Session.GetString("companyId")))
             {
-                dataTables[i] = db.retrieveSubtasks(dt.Rows[i][0].ToString(), "Lw003");
+                return RedirectToPage("/OutsideCompany/login");
             }
+            else
+            {
+                companyId = HttpContext.Session.GetString("companyId")!;
+                Fname = HttpContext.Session.GetString("firstName")!;
+                Lname = HttpContext.Session.GetString("lastName")!;
 
-
+                return Page();
+            }
         }
-
-        public IActionResult OnPost(string name)
+        public IActionResult OnPostForget()
         {
-            db.InsertBill(amount, PaymentLocation, paymentGateway, "Lw003", name);
-            db.UpdateBillstatus(name);
-            return RedirectToPage();
+            HttpContext.Session.SetString("companyId", string.Empty);
+            HttpContext.Session.SetString("firstName", string.Empty);
+            HttpContext.Session.SetString("lastName", string.Empty);
+            return RedirectToPage("/OutsideCompany/login");
         }
     }
 }
