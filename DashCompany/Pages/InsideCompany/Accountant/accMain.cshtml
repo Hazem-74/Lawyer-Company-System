@@ -4,17 +4,6 @@
     Layout = "~/Pages/Shared/customLayout.cshtml";
 }
 <html>
-<div class="container">
-    <div class="bg-light">
-        <form method="get"></form>
-        <h1 class="display-4">Welcome, @Model.Fname @Model.Lname !!</h1> <br>
-    </div>
-    <div>
-        <form method="post">
-            <button type="submit" class="btn btn-outline-dark" asp-page-handler="Forget">Log out</button>
-        </form>
-    </div>
-</div>
 <div class="container mt-5">
     <h1 class="text-center mb-4">Financial Report</h1>
 
@@ -30,7 +19,6 @@
         </div>
     </div>
 
-
     <div class="row">
         <div class="col-md-12">
             <h2> Pending Bills</h2>
@@ -38,23 +26,30 @@
                 <thead>
                     <tr>
                         <th>Bill #</th>
+                        <th>Subtask</th>
                         <th>Client</th>
                         <th>Amount</th>
                         <th>Payment Location</th>
                         <th>Payment Gateway</th>
+                        <th>Lawyer</th>
                         <th>Date</th>
+                        <th>Action</th>
                     </tr>
                 </thead>
                 <tbody>
-                    @for (int i = 1; i <= 5; i++)
+                    @for (int i = 0; i < Model.MFt.Rows.Count; i++)
                     {
                         <tr>
-                            <td>@i</td>
-                            <td>Client @i</td>
-                            <td>$100</td>
-                            <td>Location @i</td>
-                            <td>Gateway @i</td>
-                            <td>@DateTime.Now.AddDays(-i).ToShortDateString()</td>
+                            @for (int j = 0; j < Model.MFt.Columns.Count; j++)
+                            {
+                                <td>@Model.MFt.Rows[i][j]</td>
+                            }
+                            <form method="post" asp-route-billId=@Model.MFt.Rows[i][0]>
+                            <td>
+                                <button class="btn btn-success btn-sm" asp-route-id=1 onclick="acceptBill(@i)">Accept</button>
+                                <button class="btn btn-danger btn-sm" asp-route-id=2 onclick="rejectBill(@i)">Reject</button>
+                            </td>
+                            </form>
                         </tr>
                     }
                 </tbody>
@@ -69,27 +64,29 @@
                 <thead>
                     <tr>
                         <th>Bill #</th>
+                        <th>Subtask</th>
                         <th>Client</th>
                         <th>Amount</th>
                         <th>Payment Location</th>
                         <th>Payment Gateway</th>
+                        <th>Lawyer</th>
                         <th>Date</th>
+                        <th>Status</th>
                     </tr>
                 </thead>
                 <tbody>
-                    @for (int i = 1; i <= 5; i++)
+                    @for (int i = 0; i < Model.MFt2.Rows.Count; i++)
                     {
                         <tr>
-                            <td>@i</td>
-                            <td>Client @i</td>
-                            <td>$100</td>
-                            <td>Location @i</td>
-                            <td>Gateway @i</td>
-                            <td>@DateTime.Now.AddDays(-i * 2).ToShortDateString()</td>
+                            @for (int j = 0; j < Model.MFt2.Columns.Count; j++)
+                            {
+                                <td>@Model.MFt2.Rows[i][j]</td>
+                            }
                         </tr>
                     }
                 </tbody>
             </table>
         </div>
     </div>
+</div>
 </html>

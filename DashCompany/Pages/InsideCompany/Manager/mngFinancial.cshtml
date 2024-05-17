@@ -2,8 +2,9 @@
 @model DashCompany.Pages.InsideCompany.Manager.mngFinancialModel
 @{
     ViewData["Title"] = "Financial Report";
-
+    Layout = "~/Pages/Shared/_Layout.cshtml";
 }
+
 <html>
 <div class="container mt-5">
     <h1 class="text-center mb-4">Financial Report</h1>
@@ -20,7 +21,6 @@
         </div>
     </div>
 
-
     <div class="row">
         <div class="col-md-12">
             <h2> Pending Bills</h2>
@@ -35,25 +35,23 @@
                         <th>Payment Gateway</th>
                         <th>Lawyer</th>
                         <th>Date</th>
-                        <th>Status</th>
+                        <th>Action</th>
                     </tr>
                 </thead>
                 <tbody>
-                    @for (int i = 1; i <= 5; i++)
+                    @for (int i = 0; i < Model.MFt.Rows.Count; i++)
                     {
                         <tr>
-                            <td>@i</td>
-                            <td>Subtask @i</td>
-                            <td>Client @i</td>
-                            <td>$100</td>
-                            <td>Location @i</td>
-                            <td>Gateway @i</td>
-                            <td>Lawyer @i</td>
-                            <td>@DateTime.Now.AddDays(-i).ToShortDateString()</td>
+                            @for (int j = 0; j < Model.MFt.Columns.Count; j++)
+                            {
+                                <td>@Model.MFt.Rows[i][j]</td>
+                            }
+                            <form method="post" asp-route-billId=@Model.MFt.Rows[i][0]>
                             <td>
-                                <button class="btn btn-success btn-sm" onclick="acceptBill(@i)">Accept</button>
-                                <button class="btn btn-danger btn-sm" onclick="rejectBill(@i)">Reject</button>
+                                <button class="btn btn-success btn-sm" asp-route-id=1 onclick="acceptBill(@i)">Accept</button>
+                                <button class="btn btn-danger btn-sm" asp-route-id=2 onclick="rejectBill(@i)">Reject</button>
                             </td>
+                            </form>
                         </tr>
                     }
                 </tbody>
@@ -75,25 +73,22 @@
                         <th>Payment Gateway</th>
                         <th>Lawyer</th>
                         <th>Date</th>
+                        <th>Status</th>
                     </tr>
                 </thead>
                 <tbody>
-                    @for (int i = 1; i <= 5; i++)
+                    @for (int i = 0; i < Model.MFt2.Rows.Count; i++)
                     {
                         <tr>
-                            <td>@i</td>
-                            <td>Subtask @i</td>
-                            <td>Client @i</td>
-                            <td>$100</td>
-                            <td>Location @i</td>
-                            <td>Gateway @i</td>
-                            <td>Lawyer @i</td>
-                            <td>@DateTime.Now.AddDays(-i * 2).ToShortDateString()</td>
+                            @for (int j = 0; j < Model.MFt2.Columns.Count; j++)
+                            {
+                                <td>@Model.MFt2.Rows[i][j]</td>
+                            }
                         </tr>
                     }
                 </tbody>
             </table>
         </div>
     </div>
-
+</div>
 </html>

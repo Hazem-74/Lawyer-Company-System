@@ -29,6 +29,9 @@ namespace DashCompany.Pages.InsideCompany.Manager
                 return Page();
             }
         }
+
+        
+
         public IActionResult OnPostForget()
         {
             HttpContext.Session.SetString("companyId", string.Empty);

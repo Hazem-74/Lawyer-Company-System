@@ -1,5 +1,8 @@
+using DashCompany.Models.Shared;
+using DashCompany.Pages.InsideCompany.Manager;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using System.Data;
 
 namespace DashCompany.Pages.InsideCompany.Accountant
 {
@@ -14,6 +17,17 @@ namespace DashCompany.Pages.InsideCompany.Accountant
         [BindProperty(SupportsGet = true)]
         public string companyId { get; set; }
 
+
+        public DataTable MFt { get; set; }
+        public DataTable MFt2 { get; set; }
+        private readonly DB db;
+
+
+        public accMainModel(ILogger<accMainModel> logger, DB db)
+        {
+            this.db = db;
+        }
+
         public IActionResult OnGet()
         {
             if (string.IsNullOrEmpty(HttpContext.Session.GetString("companyId")))
@@ -25,9 +39,26 @@ namespace DashCompany.Pages.InsideCompany.Accountant
                 companyId = HttpContext.Session.GetString("companyId")!;
                 Fname = HttpContext.Session.GetString("firstName")!;
                 Lname = HttpContext.Session.GetString("lastName")!;
+                MFt = db.retrievePendingBills();
+                MFt2 = db.retrieveBillsHistory();
 
                 return Page();
             }
+        }
+
+        public IActionResult OnPost(int id, int billId)
+        {
+            if (id == 1)
+            {
+                db.acceptBill(billId);
+            }
+            else if (id == 2)
+            {
+                db.rejectBill(billId);
+            }
+
+
+            return Page();
         }
         public IActionResult OnPostForget()
         {
