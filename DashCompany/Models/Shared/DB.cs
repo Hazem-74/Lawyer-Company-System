@@ -458,5 +458,45 @@ namespace DashCompany.Models.Shared
 
         }
 
+        public void acceptBill(int billId)
+        {
+            string query = "UPDATE Bill\r\nSET [status] = 'approved'\r\nWHERE Bill_Id =" + billId;
+            try
+            {
+                con.Open();
+                SqlCommand cmd = new SqlCommand(query, con);
+                cmd.ExecuteNonQuery();
+            }
+            catch (SqlException ex)
+            {
+
+            }
+            finally
+            {
+                con.Close();
+            }
+
+        }
+
+        public void rejectBill(int billId)
+        {
+            string query = "UPDATE Bill\r\nSET [status] = 'declined'\r\nWHERE Bill_Id =" + billId;
+            try
+            {
+                con.Open();
+                SqlCommand cmd = new SqlCommand(query, con);
+                cmd.ExecuteNonQuery();
+            }
+            catch (SqlException ex)
+            {
+
+            }
+            finally
+            {
+                con.Close();
+            }
+
+        }
+
     }
 }
