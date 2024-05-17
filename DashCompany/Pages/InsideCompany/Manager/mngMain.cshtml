@@ -3,7 +3,6 @@
 @{
     Layout = "~/Pages/Shared/_Layout.cshtml";
 }
-<html>
 <div>
     <head>
         <meta charset="UTF-8">
@@ -78,53 +77,83 @@
         <div class="bg-light">
             <form method="get"></form>
             <h1 class="display-4">Welcome, @Model.Fname @Model.Lname !!</h1> <br>
-        </div>
+        </div> <br />
         <div>
             <form method="post">
                 <button type="submit" class="btn btn-outline-dark" asp-page-handler="Forget">Log out</button>
-            </form>
+            </form> <br /> 
         </div>
     </div>
-    <body>
-        <div class="search-box">
-            <input type="text" id="searchInput" placeholder="Search for employee name...">
-            <button onclick="searchEmployee()">Search</button>
-        </div>
-        @* @foreach (var employee in Model.Employees) *@
-        @* { *@
-        @for (int i = 0; i < 3; i++)
-        {
-            <h2>@* @employee. *@Name</h2>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Service</th>
-                        <th>Company Name</th>
-                        <th>Profit</th>
-                        <th>Days Taken</th>
-                        <th>Start Date</th>
-                        <th>End Date</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @* @foreach (var service in employee.Services) *@
-                    @* { *@
-                    @for (int j = 0; j < 3; j++)
+    <div class="search-box">
+        <form method="get">
+            <input type="text" name="searchString" placeholder="Search for employee name...">
+            <button type="submit">Search</button>
+        </form>
+    </div>
+
+
+    <h2>Current Services</h2>
+    <table class="text-center">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Lawyer</th>
+                <th>Service</th>
+                <th>Company Name</th>
+                <th>Profit</th>
+                <th>Days Taken</th>
+                <th>Start Date</th>
+                <th>End Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (int i = 0; i < Model.Mang_Main_dt.Rows.Count; i++)
+            {
+                <tr>
+                    <th scope="row">@(i + 1)</th>
+                    @for (int j = 0; j < Model.Mang_Main_dt.Columns.Count; j++)
                     {
-                        <tr>
-                            <td>@* @service. *@ServiceName</td>
-                            <td>@* @service. *@CompanyName</td>
-                            <td>@* @service. *@Profit</td>
-                            <td>@* @service. *@DaysTaken</td>
-                            <td>@* @service. *@StartDate.ToShortDateString()</td>
-                            <td>@* @service. *@EndDate.ToShortDateString()</td>
-                        </tr>
+                        <td>@Model.Mang_Main_dt.Rows[i][j]</td>
                     }
-                    @* } *@
-                </tbody>
-            </table>
-        }
-        @* } *@
+
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    @*=======================================================================*@
+
+    <h2>Lawyers</h2>
+    <body>
+    <table class="text-center">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Lawyer</th>
+                <th>Company Id</th>
+                <th>Experience Years</th>
+                <th>Employment Date</th>
+                <th>Salary</th>
+                <th>Email</th>
+                <th>Degree Enrollment</th>
+                <th>Legal Concentration</th>
+                <th>Manager Id</th>
+                <th>National Id</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (int i = 0; i < Model.Mang_Main_info_dt.Rows.Count; i++)
+            {
+                <tr>
+                    <th scope="row">@(i + 1)</th>
+                    @for (int j = 0; j < Model.Mang_Main_info_dt.Columns.Count; j++)
+                    {
+                        <td>@Model.Mang_Main_info_dt.Rows[i][j]</td>
+                    }
+
+                </tr>
+            }
+        </tbody>
+    </table>
     </body>
 </div>
-</html>

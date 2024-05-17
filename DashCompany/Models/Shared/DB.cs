@@ -12,7 +12,7 @@ namespace DashCompany.Models.Shared
         public SqlConnection con { get; set; }
         public DB()
         {
-            string conStr = "Data Source=LAPTOP-T1233ON9\\MSSQLSERVER01;Initial Catalog=Test8;Integrated Security=True";
+            string conStr = "Data Source=DESKTOP-7EOR15R;Initial Catalog=DashCompany;Integrated Security=True";
             con = new SqlConnection(conStr);
         }
 
@@ -330,6 +330,92 @@ namespace DashCompany.Models.Shared
                 con.Close();
             }
             return dt;
+        }
+
+
+        public DataTable Mang_Main_Table()
+        {
+            DataTable Mang_Main_dt = new DataTable();
+            string Mang_Main_Q = "SELECT\r\n\tEmployee.Fname + ' ' + Employee.Lname As Lawyer ,\r\n    [SERVICE].[Service_Name], \r\n    Client_Company.cName AS [Company Name], \r\n\t[SERVICE].Cost AS Profit,\r\n\tDATEDIFF(day,Start_Date,End_Date) as [Days Taken],\r\n    [SERVICE].[Start_Date] AS [Start Date], \r\n    [SERVICE].End_Date AS [End Date]\r\nFROM \r\n    [SERVICE] \r\nJOIN \r\n    Client_Company ON [SERVICE].sClientEmail = Client_Company.cEmail\r\nJOIN \r\n    SubTask ON [SERVICE].Service_Id = SubTask.tServiceId\r\nJOIN \r\n\tWorks_on ON SubTask.subTask_Id = Works_on.wTask_Id\r\nJOIN \r\n    Employee ON Works_on.wCompanyId = Employee.CompanyId\r\n\r\nORDER BY \r\n    Employee.Fname , Employee.Lname;\r\n";
+            try
+            {
+                con.Open();
+                SqlCommand Mang_Main_cmd = new SqlCommand(Mang_Main_Q, con);
+                Mang_Main_dt.Load(Mang_Main_cmd.ExecuteReader());
+            }
+            catch (SqlException ex)
+            {
+
+            }
+            finally
+            {
+                con.Close();
+            }
+
+            return Mang_Main_dt;
+        }
+
+        public DataTable Mang_Main_Table_info()
+        {
+            DataTable Mang_Main_info_dt = new DataTable();
+            string Mang_Main_info_Q = "select Employee.Fname + ' ' + Employee.Lname ,lCompanyId, ExperienceYears , EmploymentDate ,\r\nSalary,eEmail,Degree_Enrollment,Legal_Concentration,ManagerId,National_Id\r\nfrom [User]\r\njoin \r\nEmployee on Email=eEmail\r\njoin\r\nLawyer on CompanyId=Lawyer.lCompanyId\r\nwhere ManagerId is not null\r\norder by Fname,Lname asc;\r\n";
+            try
+            {
+                con.Open();
+                SqlCommand Mang_Main_info_cmd = new SqlCommand(Mang_Main_info_Q, con);
+                Mang_Main_info_dt.Load(Mang_Main_info_cmd.ExecuteReader());
+            }
+            catch (SqlException ex)
+            {
+
+            }
+            finally
+            {
+                con.Close();
+            }
+
+            return Mang_Main_info_dt;
+        }
+
+        public void InsertInCC(string Address, string PhoneNumber, string Company_Name, string Company_Email, string Commercial_Office_Name, string Company_Type,
+           float Foreign_Contribution_Percent, string Company_Status_Directors, string Board_Status,
+           int Commercial_Record_History/*, string Service*/)
+        {
+            con.Open();
+            string Q1 = "insert into [User]\r\n([Address],PhoneNumber,Email) Values(@Address,@PhoneNumber,@Email);";
+            SqlCommand InsertInCC_cmd1 = new SqlCommand(Q1, con);
+            InsertInCC_cmd1.Parameters.AddWithValue("@Address", Address);
+            InsertInCC_cmd1.Parameters.AddWithValue("@PhoneNumber", PhoneNumber);
+            InsertInCC_cmd1.Parameters.AddWithValue("@Email", Company_Email);
+
+
+            string Q2 = "insert into Client_Company\r\n(cName ,cEmail,Commercial_Office_Name ,Type ,Foreign_Contribution_percent ,Company_Status ,Directors_Board_Status ,Commercial_Record_History)\r\nValues (@cName,@cEmail,@Commercial_Office_Name,@Type,@Foreign_Contribution_percent,@Company_Status,@Directors_Board_Status,@Commercial_Record_History);\r\n";
+
+            SqlCommand InsertInCC_cmd2 = new SqlCommand(Q2, con);
+            InsertInCC_cmd2.Parameters.AddWithValue("@cName", Company_Name);
+            InsertInCC_cmd2.Parameters.AddWithValue("@cEmail", Company_Email);
+            InsertInCC_cmd2.Parameters.AddWithValue("@Commercial_Office_Name", Commercial_Office_Name);
+            InsertInCC_cmd2.Parameters.AddWithValue("@Type", Company_Type);
+            InsertInCC_cmd2.Parameters.AddWithValue("@Foreign_Contribution_percent", Foreign_Contribution_Percent);
+            InsertInCC_cmd2.Parameters.AddWithValue("@Company_Status", Company_Status_Directors);
+            InsertInCC_cmd2.Parameters.AddWithValue("@Directors_Board_Status", Board_Status);
+            InsertInCC_cmd2.Parameters.AddWithValue("@Commercial_Record_History", Commercial_Record_History);
+
+            try
+            {
+
+                InsertInCC_cmd1.ExecuteNonQuery();
+                InsertInCC_cmd2.ExecuteNonQuery();
+            }
+            catch (SqlException ex)
+            {
+
+            }
+            finally
+            {
+                con.Close();
+            }
+
         }
 
     }
