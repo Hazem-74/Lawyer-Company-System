@@ -12,7 +12,7 @@ namespace DashCompany.Models.Shared
         public SqlConnection con { get; set; }
         public DB()
         {
-            string conStr = "Data Source=DESKTOP-7EOR15R;Initial Catalog=DashCompany;Integrated Security=True";
+            string conStr = "Data Source=LAPTOP-T1233ON9\\MSSQLSERVER01;Initial Catalog=Test8;Integrated Security=True";
             con = new SqlConnection(conStr);
         }
 
