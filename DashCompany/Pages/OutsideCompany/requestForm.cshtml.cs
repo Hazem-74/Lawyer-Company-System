@@ -29,8 +29,8 @@ namespace DashCompany.Pages.OutsideCompany
         public string Board_Status { get; set; }
         [BindProperty]
         public int Commercial_Record_History { get; set; }
-        //[BindProperty]
-        //public string Service { get; set; }
+        [BindProperty]
+        public string Service { get; set; }
 
         private DB InsertDB { get; set; }
 
@@ -47,7 +47,7 @@ namespace DashCompany.Pages.OutsideCompany
         public IActionResult OnPost()
         {
             InsertDB.InsertInCC(Address, PhoneNumber, Company_Name, Company_Email, Commercial_Office_Name, Company_Type, Foreign_Contribution_Percent,
-                Company_Status_Directors, Board_Status, Commercial_Record_History/*, Service*/);
+                Company_Status_Directors, Board_Status, Commercial_Record_History);
 
             return RedirectToPage("/Index");
         }

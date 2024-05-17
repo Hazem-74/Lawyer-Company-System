@@ -69,13 +69,8 @@
             <h2>Information Form</h2>
 
             <div class="form-floating mb-3">
-                <input type="text" id="type" class="form-control" placeholder="hi" asp-for="@Model.Address" required />
-                <label for="type">Address:</label>
-            </div>
-
-            <div class="form-floating mb-3">
-                <input type="text" id="type" class="form-control" placeholder="hi" asp-for="@Model.PhoneNumber" required />
-                <label for="type">PhoneNumber:</label>
+                <input type="text" id="type" class="form-control" placeholder="hi" asp-for="@Model.Company_Email" required />
+                <label for="type">Company Email:</label>
             </div>
 
             <div class="form-floating mb-3">
@@ -84,8 +79,13 @@
             </div>
 
             <div class="form-floating mb-3">
-                <input type="text" id="type" class="form-control" placeholder="hi" asp-for="@Model.Company_Email" required />
-                <label for="type">Company Email:</label>
+                <input type="text" id="type" class="form-control" placeholder="hi" asp-for="@Model.Address" required />
+                <label for="type">Address:</label>
+            </div>
+
+            <div class="form-floating mb-3">
+                <input type="text" id="type" class="form-control" placeholder="hi" asp-for="@Model.PhoneNumber" required />
+                <label for="type">PhoneNumber:</label>
             </div>
 
             <div class="form-floating mb-3">
@@ -118,15 +118,15 @@
                 <label for="commercialRecordHistory">Commercial Record History:</label>
             </div>
 
-            @*             <div class="form-floating">
-            <select class="form-select" id="Service"  aria-label=" Choose a Service:">
+            <div class="form-floating">
+            <select class="form-select" id="Service" asp-for="@Model.Service"  aria-label=" Choose a Service:">
             <option selected>Open this select menu</option>
             <option value="task1">Service 1</option>
             <option value="task2">Service 2</option>
             <option value="task3">Service 3</option>
             </select>
             <label for="floatingSelect">Choose a Service:</label>
-            </div>  *@
+            </div> 
 
             <button type="submit">Submit</button>
         </form>
