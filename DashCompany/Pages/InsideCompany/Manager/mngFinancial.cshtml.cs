@@ -28,7 +28,6 @@ namespace DashCompany.Pages.InsideCompany.Manager
             {
                 SearchTerm = searchTerm;
                 SearchResults = db.SearchBills(searchTerm);
-
             }
         }
 
