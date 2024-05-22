@@ -29,21 +29,21 @@ namespace DashCompany.Pages.InsideCompany.Statistics
         }
         public static List<string> Descriptions = new List<string>()
         {
-            "This chart shows the distribution of clients based on their demographics.",
-            "This chart shows the top revenue generating clients over a specific period.",
-            "This chart shows the top performing services based on income generated.",
-            "This chart shows the distribution of service requests across different time periods.",
-            "This chart shows the trends in monthly service requests over a specific period.",
-            "This chart shows the total number of requests received for each service.",
-            "This chart shows the total number of service days used for each service.",
-            "This chart shows the contribution of each service to the total income generated.",
-            "This chart shows the distribution of service durations (in days) for completed services.",
-            "This chart shows the average salary of each employee.",
-            "This chart shows the top performing lawyers based on the number of tasks completed.",
-            "This chart shows the trend in monthly revenue over a specific period.",
-            "This chart shows the average transaction amount per client.",
-            "This chart shows the approval rate for bills sent to clients.",
-            "This chart shows the distribution of bills based on their current status (pending, approved, rejected).",
+            "The distribution of clients based on their demographics:",
+            "The top revenue generating clients over 2024:",
+            "Te top performing services based on income generated:",
+            "The distribution of service requests across time:",
+            "The trends in monthly service requests over 2024:",
+            "The total number of requests received for each service:",
+            "The total number of service days used for each service:",
+            "The contribution of each service to the total income generated:",
+            "The distribution of service durations (in days) for completed services:",
+            "The average salary of each employee:",
+            "The top performing lawyers based on the number of tasks completed:",
+            "The trend in monthly revenue over 2024:",
+            "The average transaction amount per client:",
+            "The approval rate for bills sent to clients:",
+            "The current status of bills:",
         };
         public void OnGet()
         {
