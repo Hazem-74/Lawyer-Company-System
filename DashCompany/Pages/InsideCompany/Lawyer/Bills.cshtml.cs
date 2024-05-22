@@ -36,7 +36,7 @@ namespace DashCompany.Pages.InsideCompany.Lawyer
                 companyId = HttpContext.Session.GetString("companyId");
                 Fname = HttpContext.Session.GetString("firstName");
                 Lname = HttpContext.Session.GetString("lastName");
-
+                dt = db.retriveBills(companyId);
                 return Page();
             }
         }
