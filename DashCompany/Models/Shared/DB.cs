@@ -13,12 +13,11 @@ namespace DashCompany.Models.Shared
         public SqlConnection con { get; set; }
         public DB()
         {
-            string conStr = "Data Source=LAPTOP-T1233ON9\\MSSQLSERVER01;Initial Catalog=Test9;Integrated Security=True";
-
+            string conStr = "Data Source=LAPTOP-RMBOC420;Initial Catalog=Test9;Integrated Security=True;Encrypt=False";
 
             con = new SqlConnection(conStr);
         }
-
+         
         // Getter for Company Id (Login page)
         public string getCmpId(string email)
         {

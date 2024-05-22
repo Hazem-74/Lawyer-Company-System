@@ -66,8 +66,8 @@ namespace DashCompany.Pages.InsideCompany.Statistics
                 {
                     label = label,
                     data = dataArray.ToArray(),
-                    backgroundColor = ["rgba(75, 192, 192, 0.2)"],
-                    borderColor = ["rgba(75, 192, 192, 1)"],
+                    backgroundColor = ["rgba(54, 162, 235, 0.5)", "rgba(255, 99, 132, 0.5)", "rgba(75, 192, 192, 0.5)"],
+                    borderColor = ["rgba(75, 192, 192, 1)" ,"rgba(255, 99, 132, 1)", "rgba(75, 192, 192, 1)"], 
                     borderWidth = 1
                 };
 
@@ -77,6 +77,13 @@ namespace DashCompany.Pages.InsideCompany.Statistics
                 {
                     NullValueHandling = NullValueHandling.Ignore
                 });
+                // Add options to increase the chart size
+                
+                BarChart.options = new Options
+                {
+                    responsive = true,
+                   
+                };
                 // Serialize the BarChart object to JSON using System.Text.Json
                 var options = new System.Text.Json.JsonSerializerOptions
                 {
@@ -95,19 +102,211 @@ namespace DashCompany.Pages.InsideCompany.Statistics
 
         private void SetUpLineChart(Dictionary<string, int> dataToDisplay, string label, string yAxisLabel)
         {
-            // Set up the chart here
+            try
+            {
+                BarChart.type = "line";
+
+                var labelsArray = new List<string>();
+                var dataArray = new List<double>();
+                foreach (var data in dataToDisplay)
+                {
+                    labelsArray.Add(data.Key);
+                    dataArray.Add(data.Value);
+                }
+                BarChart.data.labels = labelsArray;
+
+                var firstDataset = new Dataset
+                {
+                    label = label,
+                    data = dataArray.ToArray(),
+                    backgroundColor = ["rgba(54, 162, 235, 0.5)", "rgba(255, 99, 132, 0.5)", "rgba(75, 192, 192, 0.5)"],
+                    borderColor = ["rgba(75, 192, 192, 1)", "rgba(255, 99, 132, 1)", "rgba(75, 192, 192, 1)"],
+                    borderWidth = 1
+                };
+
+                BarChart.data.datasets = new List<Dataset> { firstDataset };
+
+                ChartJson = JsonConvert.SerializeObject(BarChart, new JsonSerializerSettings
+                {
+                    NullValueHandling = NullValueHandling.Ignore
+                });
+                // Add options to increase the chart size
+
+                BarChart.options = new Options
+                {
+                    responsive = true,
+
+                };
+                // Serialize the BarChart object to JSON using System.Text.Json
+                var options = new System.Text.Json.JsonSerializerOptions
+                {
+                    WriteIndented = true,
+                    IgnoreNullValues = true
+                };
+                ChartJson = System.Text.Json.JsonSerializer.Serialize(BarChart, options);
+                ChartJsons.Add(ChartJson);
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine("Error initializing the bar chart inside Statistics.cshtml.cs: " + e.Message);
+                throw e;
+            }
         }
         private void SetUpPieChart(Dictionary<string, int> dataToDisplay, string label, string yAxisLabel)
         {
-            // Set up the chart here
+            try
+            {
+                BarChart.type = "pie";
+
+                var labelsArray = new List<string>();
+                var dataArray = new List<double>();
+                foreach (var data in dataToDisplay)
+                {
+                    labelsArray.Add(data.Key);
+                    dataArray.Add(data.Value);
+                }
+                BarChart.data.labels = labelsArray;
+
+                var firstDataset = new Dataset
+                {
+                    label = label,
+                    data = dataArray.ToArray(),
+                    backgroundColor = ["rgba(54, 162, 235, 0.5)", "rgba(255, 99, 132, 0.5)", "rgba(75, 192, 192, 0.5)"],
+                    borderColor = ["rgba(75, 192, 192, 1)", "rgba(255, 99, 132, 1)", "rgba(75, 192, 192, 1)"],
+                    borderWidth = 1
+                };
+
+                BarChart.data.datasets = new List<Dataset> { firstDataset };
+
+                ChartJson = JsonConvert.SerializeObject(BarChart, new JsonSerializerSettings
+                {
+                    NullValueHandling = NullValueHandling.Ignore
+                });
+                // Add options to increase the chart size
+
+                BarChart.options = new Options
+                {
+                    responsive = true,
+
+                };
+                // Serialize the BarChart object to JSON using System.Text.Json
+                var options = new System.Text.Json.JsonSerializerOptions
+                {
+                    WriteIndented = true,
+                    IgnoreNullValues = true
+                };
+                ChartJson = System.Text.Json.JsonSerializer.Serialize(BarChart, options);
+                ChartJsons.Add(ChartJson);
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine("Error initializing the bar chart inside Statistics.cshtml.cs: " + e.Message);
+                throw e;
+            }
         }
         private void SetUpDogChart(Dictionary<string, int> dataToDisplay, string label, string yAxisLabel)
         {
-            // Set up the chart here
+            try
+            {
+                BarChart.type = "doughnut";
+
+                var labelsArray = new List<string>();
+                var dataArray = new List<double>();
+                foreach (var data in dataToDisplay)
+                {
+                    labelsArray.Add(data.Key);
+                    dataArray.Add(data.Value);
+                }
+                BarChart.data.labels = labelsArray;
+
+                var firstDataset = new Dataset
+                {
+                    label = label,
+                    data = dataArray.ToArray(),
+                    backgroundColor = ["rgba(54, 162, 235, 0.5)", "rgba(255, 99, 132, 0.5)", "rgba(75, 192, 192, 0.5)"],
+                    borderColor = ["rgba(75, 192, 192, 1)", "rgba(255, 99, 132, 1)", "rgba(75, 192, 192, 1)"],
+                    borderWidth = 1
+                };
+
+                BarChart.data.datasets = new List<Dataset> { firstDataset };
+
+                ChartJson = JsonConvert.SerializeObject(BarChart, new JsonSerializerSettings
+                {
+                    NullValueHandling = NullValueHandling.Ignore
+                });
+                // Add options to increase the chart size
+
+                BarChart.options = new Options
+                {
+                    responsive = true,
+
+                };
+                // Serialize the BarChart object to JSON using System.Text.Json
+                var options = new System.Text.Json.JsonSerializerOptions
+                {
+                    WriteIndented = true,
+                    IgnoreNullValues = true
+                };
+                ChartJson = System.Text.Json.JsonSerializer.Serialize(BarChart, options);
+                ChartJsons.Add(ChartJson);
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine("Error initializing the bar chart inside Statistics.cshtml.cs: " + e.Message);
+                throw e;
+            }
         }
         private void SetUpPolarAreaChart(Dictionary<string, int> dataToDisplay, string label, string yAxisLabel)
         {
-            // Set up the chart here
+            try
+            {
+                BarChart.type = "polarArea";
+
+                var labelsArray = new List<string>();
+                var dataArray = new List<double>();
+                foreach (var data in dataToDisplay)
+                {
+                    labelsArray.Add(data.Key);
+                    dataArray.Add(data.Value);
+                }
+                BarChart.data.labels = labelsArray;
+
+                var firstDataset = new Dataset
+                {
+                    label = label,
+                    data = dataArray.ToArray(),
+                    backgroundColor = ["rgba(54, 162, 235, 0.5)", "rgba(255, 99, 132, 0.5)", "rgba(75, 192, 192, 0.5)"],
+                    borderColor = ["rgba(75, 192, 192, 1)", "rgba(255, 99, 132, 1)", "rgba(75, 192, 192, 1)"],
+                    borderWidth = 1
+                };
+
+                BarChart.data.datasets = new List<Dataset> { firstDataset };
+
+                ChartJson = JsonConvert.SerializeObject(BarChart, new JsonSerializerSettings
+                {
+                    NullValueHandling = NullValueHandling.Ignore
+                });
+                // Add options to increase the chart size
+
+                BarChart.options = new Options
+                {
+                    responsive = true,
+
+                };
+                // Serialize the BarChart object to JSON using System.Text.Json
+                var options = new System.Text.Json.JsonSerializerOptions
+                {
+                    WriteIndented = true,
+                    IgnoreNullValues = true
+                };
+                ChartJson = System.Text.Json.JsonSerializer.Serialize(BarChart, options);
+                ChartJsons.Add(ChartJson);
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine("Error initializing the bar chart inside Statistics.cshtml.cs: " + e.Message);
+                throw e;
+            }
         }
         private void SetClientDemographicsChart()
         {
@@ -120,7 +319,7 @@ namespace DashCompany.Pages.InsideCompany.Statistics
         {
             var topRevenueClients = db.GetTopRevenueGeneratingClients();
             var dataToDisplay = new Dictionary<string, int>(topRevenueClients);
-            SetUpBarChart(dataToDisplay, "Top Revenue Generating Clients", "Total Revenue");
+            SetUpLineChart(dataToDisplay, "Top Revenue Generating Clients", "Total Revenue");
         }
 
         private void SetTopPerformingServicesChart()
@@ -134,7 +333,7 @@ namespace DashCompany.Pages.InsideCompany.Statistics
         {
             var serviceRequestDistribution = db.GetServiceRequestDistribution();
             var dataToDisplay = new Dictionary<string, int>(serviceRequestDistribution);
-            SetUpBarChart(dataToDisplay, "Service Request Distribution", "Number of Requests");
+            SetUpLineChart(dataToDisplay, "Service Request Distribution", "Number of Requests");
         }
 
         private void SetMonthlyServiceRequestTrendsChart()
@@ -155,7 +354,7 @@ namespace DashCompany.Pages.InsideCompany.Statistics
         {
             var totalServiceDays = db.GetTotalServiceDaysPerService();
             var dataToDisplay = new Dictionary<string, int>(totalServiceDays);
-            SetUpBarChart(dataToDisplay, "Total Service Days Per Service", "Total Service Days");
+            SetUpPolarAreaChart(dataToDisplay, "Total Service Days Per Service", "Total Service Days");
         }
 
         private void SetServiceIncomeContributionChart()
@@ -187,14 +386,14 @@ namespace DashCompany.Pages.InsideCompany.Statistics
         {
             var topLawyers = db.GetTopPerformingLawyers();
             var dataToDisplay = new Dictionary<string, int>(topLawyers);
-            SetUpBarChart(dataToDisplay, "Top Performing Lawyers", "Total Tasks");
+            SetUpPieChart(dataToDisplay, "Top Performing Lawyers", "Total Tasks");
         }
 
         private void SetMonthlyRevenueTrendChart()
         {
             var monthlyRevenueTrend = db.GetMonthlyRevenueTrend();
             var dataToDisplay = new Dictionary<string, int>(monthlyRevenueTrend);
-            SetUpBarChart(dataToDisplay, "Monthly Revenue Trend", "Total Revenue");
+            SetUpLineChart(dataToDisplay, "Monthly Revenue Trend", "Total Revenue");
         }
 
         private void SetAverageTransactionAmountPerClientChart()
@@ -208,14 +407,14 @@ namespace DashCompany.Pages.InsideCompany.Statistics
         {
             var billApprovalRate = db.GetBillApprovalRate();
             var dataToDisplay = new Dictionary<string, int>(billApprovalRate);
-            SetUpBarChart(dataToDisplay, "Bill Approval Rate", "Total Bills");
+            SetUpDogChart(dataToDisplay, "Bill Approval Rate", "Total Bills");
         }
 
         private void SetBillStatusAnalysisChart()
         {
             var billStatus = db.GetBillStatusAnalysis();
             var dataToDisplay = new Dictionary<string, int>(billStatus);
-            SetUpBarChart(dataToDisplay, "Bill Status Analysis", "Total Bills");
+            SetUpDogChart(dataToDisplay, "Bill Status Analysis", "Total Bills");
         }
     }
 }
