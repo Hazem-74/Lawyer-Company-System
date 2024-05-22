@@ -1,0 +1,125 @@
+﻿@page
+@model DashCompany.Pages.Admin.adminMainModel
+@{
+}
+<div>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>@ViewData["Title"]</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                background-color: #f0f0f0;
+                margin: 0;
+                padding: 20px;
+            }
+
+            h2 {
+                margin-bottom: 10px;
+                color: #333;
+            }
+
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                margin-bottom: 20px;
+            }
+
+            th, td {
+                padding: 12px;
+                text-align: left;
+                border-bottom: 1px solid #ddd;
+            }
+
+            th {
+                background-color: #007bff;
+                color: #fff;
+                font-weight: bold;
+            }
+
+            tr:nth-child(even) {
+                background-color: #f2f2f2;
+            }
+
+            tr:hover {
+                background-color: #ddd;
+            }
+
+            .create-button {
+                margin-bottom: 20px;
+                display: flex;
+                justify-content: center;
+            }
+
+                .create-button button {
+                    padding: 10px 20px;
+                    border: none;
+                    background-color: #007bff;
+                    color: #fff;
+                    border-radius: 4px;
+                    font-size: 16px;
+                    cursor: pointer;
+                }
+
+                    .create-button button:hover {
+                        background-color: #0056b3;
+                    }
+
+            
+        </style>
+    </head>
+    <div class="container">
+        <div class="bg-light">
+            <form method="get"></form>
+            <h1 class="display-4">Welcome,Admin, @Model.Fname @Model.Lname !!</h1> <br>
+        </div> <br />
+        <div>
+            <form method="post">
+                <button type="submit" class="btn btn-outline-dark" asp-page-handler="Forget">Log out</button>
+            </form> <br />
+        </div>
+    </div>
+    <div class="create-button">
+        <form method="post" >
+            <button type="submit" asp-page-handler="Create" class="btn btn-primary">Create</button>
+        </form>
+    </div>
+
+
+    <h1>Current Employees</h1>
+    <table class="text-center">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>EmploymentDate</th>
+                <th>Salary</th>
+                <th>Employee</th>
+                <th>NationalId</th>
+                <th>PhoneNumber</th>
+                <th>Email</th>
+                <th>CompanyId</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (int i = 0; i < @Model.employeeData.Rows.Count; i++)
+            {
+                <tr>
+                    <th scope="row">@(i + 1)</th>
+                    @for (int j = 0; j < Model.employeeData.Columns.Count; j++)
+                    {
+                        <td>@Model.employeeData.Rows[i][j]</td>
+                    }
+                    <td>
+                        <form method="post" asp-page-handler="Delete" class="d-inline">
+                            <input type="hidden" name="email" value="@Model.employeeData.Rows[i]["Email"]" />
+                            <button type="submit" class="btn btn-danger">Delete</button>
+                        </form>
+                        <a href="/Admin/update?email=@Model.employeeData.Rows[i]["Email"].ToString()" class="btn btn-primary">Update</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

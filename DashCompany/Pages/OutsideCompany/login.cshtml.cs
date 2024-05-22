@@ -59,6 +59,8 @@ namespace DashCompany.Pages.OutsideCompany
 
                     else if (user.companyId.Contains("Lw"))
                         return RedirectToPage("/InsideCompany/Lawyer/lwyMain");
+                    else if (user.companyId.Contains("Ad"))
+                        return RedirectToPage("/Admin/adminmain");
                     else
                         return RedirectToPage("/InsideCompany/Accountant/accMain");
                 }
@@ -66,5 +68,6 @@ namespace DashCompany.Pages.OutsideCompany
             
             return Page();
         }
+        
     }
 }

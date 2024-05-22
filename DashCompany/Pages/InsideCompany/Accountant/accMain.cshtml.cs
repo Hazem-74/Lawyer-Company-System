@@ -16,6 +16,16 @@ namespace DashCompany.Pages.InsideCompany.Accountant
         public DataTable MFt { get; set; } // Pending Bills
         public DataTable MFt2 { get; set; }
 
+        [BindProperty(SupportsGet = true)]
+        public string Fname { get; set; }
+
+        [BindProperty(SupportsGet = true)]
+        public string Lname { get; set; }
+
+        [BindProperty(SupportsGet = true)]
+        public string companyId { get; set; }
+
+
         private readonly DB db;
 
         public accMainModel(DB db)
@@ -23,7 +33,7 @@ namespace DashCompany.Pages.InsideCompany.Accountant
             this.db = db;
         }
 
-        public void OnGet(string searchTerm)
+        public IActionResult OnGet(string searchTerm)
         {
             MFt = db.retrieveAccPendingBills();
             MFt2 = db.retrieveAccBillsHistory();
@@ -37,7 +47,30 @@ namespace DashCompany.Pages.InsideCompany.Accountant
                     SearchResults = db.AccSearchBills(searchTerm);
                 }
             }
+
+            if (string.IsNullOrEmpty(HttpContext.Session.GetString("companyId")))
+            {
+                return RedirectToPage("/OutsideCompany/login");
+            }
+            else
+            {
+                companyId = HttpContext.Session.GetString("companyId")!;
+                Fname = HttpContext.Session.GetString("firstName")!;
+                Lname = HttpContext.Session.GetString("lastName")!;
+
+                
+                return Page();
+            }
+
         }
+        public IActionResult OnPostForget()
+        {
+            HttpContext.Session.SetString("companyId", string.Empty);
+            HttpContext.Session.SetString("firstName", string.Empty);
+            HttpContext.Session.SetString("lastName", string.Empty);
+            return RedirectToPage("/OutsideCompany/login");
+        }
+
 
         public IActionResult OnPostExportToExcel()
         {

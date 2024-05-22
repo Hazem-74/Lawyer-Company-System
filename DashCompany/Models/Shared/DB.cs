@@ -4,6 +4,7 @@ using System.Numerics;
 using System.Collections.Specialized;
 using static System.Runtime.InteropServices.JavaScript.JSType;
 using Microsoft.AspNetCore.Mvc.Filters;
+using System.Collections.Generic;
 
 namespace DashCompany.Models.Shared
 {
@@ -12,7 +13,9 @@ namespace DashCompany.Models.Shared
         public SqlConnection con { get; set; }
         public DB()
         {
-            string conStr = "Data Source=LAPTOP-RMBOC420;Initial Catalog=Test9;Integrated Security=True;Encrypt=False";
+            string conStr = "Data Source=LAPTOP-T1233ON9\\MSSQLSERVER01;Initial Catalog=Test9;Integrated Security=True";
+
+
             con = new SqlConnection(conStr);
         }
 
@@ -126,6 +129,346 @@ namespace DashCompany.Models.Shared
                 con.Close();
             }
             return password;
+        }
+        public string getRefrencedId(string email)
+        {
+            string id = null;
+            string Q = "SELECT Employee.CompanyId FROM [User], Employee " +
+                "WHERE [User].Email = Employee.eEmail AND Email = @email";
+
+            SqlCommand cmd = new SqlCommand(Q, con);
+
+            cmd.Parameters.AddWithValue("@email", email);
+            try
+            {
+                con.Open();
+                object result = cmd.ExecuteScalar();
+                if (result != null)
+                {
+                    id = result.ToString();
+                }
+            }
+            catch (SqlException ex) { }
+
+            finally
+            {
+                con.Close();
+            }
+            return id;
+        }
+
+        public void changePassword(string email, string newPass)
+        {
+            string Q = "UPDATE Employee SET password = @newPass WHERE eEmail = @email; ";
+
+            SqlCommand cmd = new SqlCommand(Q, con);
+
+            cmd.Parameters.AddWithValue("@email", email);
+            cmd.Parameters.AddWithValue("@newPass", newPass);
+
+            try
+            {
+                con.Open();
+                cmd.ExecuteNonQuery();
+            }
+            catch (SqlException ex) { }
+
+            finally
+            {
+                con.Close();
+            }
+        }
+        public void deleteRecord(string email)
+        {
+            string query = @"
+        DELETE FROM WORKS_ON
+        WHERE wCompanyId IN (SELECT Companyid FROM Employee WHERE eEmail LIKE @Email);
+        
+        DELETE FROM PAYS
+        WHERE pCompanyId IN (SELECT Companyid FROM Employee WHERE eEmail LIKE @Email);
+        
+        DELETE FROM Lawyer
+        WHERE lCompanyid IN (SELECT Companyid FROM Employee WHERE eEmail LIKE @Email);
+        
+        DELETE FROM Employee
+        WHERE eEmail LIKE @Email;
+        
+        DELETE FROM [User]
+        WHERE Email LIKE @Email;
+    ";
+
+            SqlCommand cmd = new SqlCommand(query, con);
+
+            cmd.Parameters.AddWithValue("@Email", "%" + email + "%");
+
+            try
+            {
+                con.Open();
+                cmd.ExecuteNonQuery();
+            }
+            catch (SqlException ex)
+            {
+                // Log or handle the exception as needed
+            }
+            finally
+            {
+                con.Close();
+            }
+        }
+
+        public DataTable getEmployeeData()
+        {
+            DataTable table = new DataTable();
+            string Q = "SELECT Employee.EmploymentDate, Employee.Salary, CONCAT(Employee.Fname, ' ', Employee.Lname) AS FullName, Employee.National_Id, [User].PhoneNumber, [User].Email, CompanyId\r\nFROM [User]\r\nJOIN Employee ON [User].Email = Employee.eEmail\r\nORDER BY Employee.Fname ASC, Employee.Lname ASC;";
+            try
+            {
+                con.Open();
+                SqlCommand Mang_Main_info_cmd = new SqlCommand(Q, con);
+                table.Load(Mang_Main_info_cmd.ExecuteReader());
+            }
+            catch (SqlException ex)
+            {
+
+            }
+            finally
+            {
+                con.Close();
+            }
+
+            return table;
+        }
+
+        public void createNewEmployee(cmpUser user)
+        {
+            string Q1 = "INSERT INTO [dbo].[User] ([Address], PhoneNumber, Email) " +
+                        "VALUES (@address, @phone, @email)";
+
+            string Q2 = "INSERT INTO Employee (ExperienceYears, EmploymentDate, Salary, National_Id, Fname, Lname, password, CompanyId, eEmail) " +
+                        "VALUES (@experience, @date, @salary, @nId, @fname, @lname, @password, @cId, @eEmail)";
+
+            try
+            {
+                con.Open();
+
+                SqlCommand cmd1 = new SqlCommand(Q1, con);
+                cmd1.Parameters.AddWithValue("@address", user.address);
+                cmd1.Parameters.AddWithValue("@phone", user.phoneNumber);
+                cmd1.Parameters.AddWithValue("@email", user.email);
+                cmd1.ExecuteNonQuery();
+
+                SqlCommand cmd2 = new SqlCommand(Q2, con);
+                cmd2.Parameters.AddWithValue("@experience", user.experienceYear);
+                cmd2.Parameters.AddWithValue("@date", user.employmentDate);
+                cmd2.Parameters.AddWithValue("@salary", user.salary);
+                cmd2.Parameters.AddWithValue("@nId", user.nationalId);
+                cmd2.Parameters.AddWithValue("@fname", user.firstName);
+                cmd2.Parameters.AddWithValue("@lname", user.lastName);
+                cmd2.Parameters.AddWithValue("@password", user.password);
+                cmd2.Parameters.AddWithValue("@cId", user.companyId);
+                cmd2.Parameters.AddWithValue("@eEmail", user.email);
+                cmd2.ExecuteNonQuery();
+            }
+            catch (SqlException ex)
+            {
+                // Handle or log the exception
+            }
+            finally
+            {
+                con.Close();
+            }
+        }
+
+        public void makeAdmin(cmpUser user)
+        {
+            string query = @"
+    BEGIN TRANSACTION;
+
+    UPDATE [User]
+    SET Email = CONCAT('$-', Email)
+    WHERE Email = @email;
+
+    UPDATE Employee
+    SET CompanyId = CONCAT('Ad', SUBSTRING(CompanyId, 3, LEN(CompanyId)))
+    WHERE CompanyId = @cId;
+
+    COMMIT TRANSACTION;
+";
+
+            SqlCommand cmd = new SqlCommand(query, con);
+
+            cmd.Parameters.AddWithValue("@email", user.email);
+            cmd.Parameters.AddWithValue("@cId", user.companyId);
+
+            try
+            {
+                con.Open();
+                cmd.ExecuteNonQuery();
+            }
+            catch (SqlException ex)
+            {
+                // Handle the exception
+            }
+            finally
+            {
+                con.Close();
+            }
+
+        }
+
+        public void UpdatePhone(string userEmail, string newPhoneNumber)
+        {
+            string query = "UPDATE [User] SET PhoneNumber = @newPhoneNumber WHERE Email = @userEmail";
+
+            SqlCommand cmd = new SqlCommand(query, con);
+            cmd.Parameters.AddWithValue("@newPhoneNumber", newPhoneNumber);
+            cmd.Parameters.AddWithValue("@userEmail", userEmail);
+
+            try
+            {
+                con.Open();
+                cmd.ExecuteNonQuery();
+            }
+            catch (SqlException ex)
+            {
+                // Handle or log the exception
+            }
+            finally
+            {
+                con.Close();
+            }
+        }
+
+        public void UpdateAddress(string userEmail, string newAddress)
+        {
+            string query = "UPDATE [User] SET Address = @newAddress WHERE Email = @userEmail";
+
+            SqlCommand cmd = new SqlCommand(query, con);
+            cmd.Parameters.AddWithValue("@newAddress", newAddress);
+            cmd.Parameters.AddWithValue("@userEmail", userEmail);
+
+            try
+            {
+                con.Open();
+                cmd.ExecuteNonQuery();
+            }
+            catch (SqlException ex)
+            {
+                // Handle or log the exception
+            }
+            finally
+            {
+                con.Close();
+            }
+        }
+
+        public void UpdateSalary(string userEmail, decimal newSalary)
+        {
+            string query = "UPDATE Employee SET Salary = @newSalary WHERE eEmail = @userEmail";
+
+            SqlCommand cmd = new SqlCommand(query, con);
+            cmd.Parameters.AddWithValue("@newSalary", newSalary);
+            cmd.Parameters.AddWithValue("@userEmail", userEmail);
+
+            try
+            {
+                con.Open();
+                cmd.ExecuteNonQuery();
+            }
+            catch (SqlException ex)
+            {
+                // Handle or log the exception
+            }
+            finally
+            {
+                con.Close();
+            }
+        }
+
+        public void UpdateEmail(string userEmail, string newEmail)
+        {
+            string query = "UPDATE [User] SET Email = @newEmail WHERE Email = @userEmail";
+
+            SqlCommand cmd = new SqlCommand(query, con);
+            cmd.Parameters.AddWithValue("@newEmail", newEmail);
+            cmd.Parameters.AddWithValue("@userEmail", userEmail);
+
+            try
+            {
+                con.Open();
+                cmd.ExecuteNonQuery();
+            }
+            catch (SqlException ex)
+            {
+                // Handle or log the exception
+            }
+            finally
+            {
+                con.Close();
+            }
+        }
+
+        public void MakeAdminByEmail(string email)
+        {
+            string query = "BEGIN TRANSACTION;\r\n" +
+                           "UPDATE [User]\r\n" +
+                           "SET Email = CONCAT('$-', Email)\r\n" +
+                           "WHERE Email = @email;\r\n" +
+                           "COMMIT TRANSACTION;\r\n\r\n" +
+                           "BEGIN TRANSACTION;\r\n" +
+                           "UPDATE Employee\r\n" +
+                           "SET CompanyId = CONCAT('Ad', SUBSTRING(CompanyId, 3, LEN(CompanyId)))\r\n" +
+                           "WHERE CompanyId = (SELECT CompanyId FROM Employee WHERE eEmail = @email);\r\n" +
+                           "COMMIT TRANSACTION;";
+
+            SqlCommand cmd = new SqlCommand(query, con);
+            cmd.Parameters.AddWithValue("@email", email);
+
+            try
+            {
+                con.Open();
+                cmd.ExecuteNonQuery();
+            }
+            catch (SqlException ex)
+            {
+                // Handle or log the exception
+            }
+            finally
+            {
+                con.Close();
+            }
+        }
+        public void notAdminByEmail(string email)
+        {
+            string query = @"
+        BEGIN TRANSACTION;
+
+        UPDATE [User]
+        SET Email = SUBSTRING(Email, 3, LEN(Email))
+        WHERE Email = @email;
+
+        UPDATE Employee
+        SET CompanyId = SUBSTRING(CompanyId, 3, LEN(CompanyId))
+        WHERE eEmail = @email;
+
+        COMMIT TRANSACTION;
+    ";
+
+            SqlCommand cmd = new SqlCommand(query, con);
+            cmd.Parameters.AddWithValue("@email", email);
+
+            try
+            {
+                con.Open();
+                cmd.ExecuteNonQuery();
+            }
+            catch (SqlException ex)
+            {
+                // Handle or log the exception
+            }
+            finally
+            {
+                con.Close();
+            }
         }
 
         //Insert data in bill

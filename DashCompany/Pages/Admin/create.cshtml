@@ -1,0 +1,181 @@
+﻿@page
+@model DashCompany.Pages.Admin.createModel
+@{
+    Layout = "~/Pages/Shared/customLayout.cshtml";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign-Up | Dash Company</title>
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-image: url('/res/law.jpg');
+            background-size: cover;
+            background-position: center;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            padding: 40px;
+            border-radius: 4px;
+            text-align: center;
+            background-color: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 36px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 18px;
+            color: #555;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        label {
+            font-weight: 500;
+            color: #333;
+        }
+
+        .form-control {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            opacity: 0.9;
+            transition: opacity 0.3s ease;
+            border-radius: 4px;
+        }
+
+            .btn:hover {
+                opacity: 1;
+            }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .grid-column {
+            grid-column: span 1;
+        }
+
+        div.no-style {
+            /* Override any styles applied to the div */
+            /* For example, you can set its display to inline-block to align it to the left */
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Create New User | Dash Company</h1>
+        <form method="post">
+            <div class="grid">
+                <div class="grid-column">
+                    <div class="form-group">
+                        <label for="firstName">First Name:</label>
+                        <input type="text" asp-for="@Model.user.firstName" class="form-control" placeholder="Enter your First Name">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" asp-for="@Model.user.email" asp-rout class="form-control" placeholder="Enter Your Email">
+                        <span asp-validation-for="@Model.user.email" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password:</label>
+
+                        <input type="password" id="password" asp-for="@Model.user.password" class="form-control" placeholder="Enter Your Password">
+                        <span asp-validation-for="@Model.user.password" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="experienceyear">#ExperienceYears:</label>
+                        <input type="text" id="experienceYear" asp-for="@Model.user.experienceYear" class="form-control" placeholder="Enter Your count">
+                    </div>
+                    
+                    
+                </div>
+                <div class="grid-column">
+                    <div class="form-group">
+                        <label for="lastName">Last Name:</label>
+                        <input type="text" asp-for="@Model.user.lastName" class="form-control" placeholder="Enter your LastName">
+                    </div>
+                    <div class="form-group">
+                        <label for="nationalId">National-ID:</label>
+                        <input type="text" asp-for="@Model.user.nationalId" class="form-control" placeholder="Enter your NationalID-14">
+                    </div>
+                    <div class="form-group">
+                        <label for="dpassord">Confirm-Password:</label>
+                        <input type="password" id="Dpassword" asp-for="@Model.user.Dpassword" asp-rout class="form-control" placeholder="Confirm-Password">
+                        <span asp-validation-for="@Model.user.Dpassword" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="salary">Salary(EGP):</label>
+                        <input type="text" id="salary" asp-for="@Model.user.salary" class="form-control" placeholder="Enter salary">
+                    </div>
+                </div>
+                <div class="grid-column">
+                    <div class="form-group">
+                        <label for="EmploymentDate">Employment Date:</label>
+                        <input type="date" asp-for="@Model.user.employmentDate" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label for="phoneNumber">Phone Number:</label>
+                        <input type="text" asp-for="@Model.user.phoneNumber" class="form-control" placeholder="Enter your PhoneNumber">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="companyId">Company-ID:</label>
+                        <input type="text" asp-for="@Model.user.companyId"  class="form-control" placeholder="Enter The Received ID:">
+                    </div>
+                    <div class="form-group">
+                        <label for="address">Address:</label>
+                        <input type="text" asp-for="@Model.user.address" class="form-control" placeholder="Enter Address">
+                    </div>
+                   
+                </div>
+                
+            </div>
+            <div class="no-style" style="display: flex; align-items: center;">
+                <label for="is_admin">Admin:</label>
+                <input type="checkbox" id="is_admin" name="isAdmin" value="true" @(Model.IsAdmin == true ? "checked" : "")>
+                <input type="hidden" name="isAdmin" value="false">
+            </div>
+            
+            <button type="submit" class="btn btn-primary">Create</button>
+        </form>
+    </div>
+</body>
+</html>

@@ -51,7 +51,17 @@
         margin-bottom: 15px; /* Add some space at the bottom */
     }
 </style>
-
+<div class="container">
+    <div class="bg-light">
+        <form method="get"></form>
+        <h1 class="display-4">Welcome, @Model.Fname @Model.Lname !!</h1> <br>
+    </div> <br />
+    <div>
+        <form method="post">
+            <button type="submit" class="btn btn-outline-dark" asp-page-handler="Forget">Log out</button>
+        </form> <br />
+    </div>
+</div>
 @for (int i = 0; i < @Model.dt.Rows.Count; i++)
 {
     <section class="jumbotron py-3">

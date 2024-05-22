@@ -1,0 +1,102 @@
+﻿@page
+@model DashCompany.Pages.Admin.updateModel
+@{
+    Layout = "~/Pages/Shared/customLayout.cshtml";
+
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Data Entry</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 30px;
+            background-color: white;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            border-radius: 5px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #555;
+        }
+
+        input[type="text"], input[type="number"], input[type="date"], input[type="tel"], input[type="email"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            margin-bottom: 20px;
+            box-sizing: border-box;
+        }
+
+        input[type="checkbox"] {
+            margin-right: 5px;
+        }
+
+        input[type="submit"] {
+            background-color: #4CAF50;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            display: block;
+            margin: 0 auto;
+            font-size: 16px;
+        }
+
+            input[type="submit"]:hover {
+                background-color: #45a049;
+            }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Employee Data Entry</h1>
+        <form method="post">
+            <label for="address">Address:</label>
+            <input type="text" asp-for= "@Model.address" id="address" name="address">
+
+            <label for="salary">Salary:</label>
+            <input type="text" asp-for="@Model.salary" id="salary" name="salary">
+
+            <label for="phone_number">Phone Number:</label>
+            <input type="text" asp-for="@Model.phoneNumber" id="phone_number" name="phone_number">
+
+            <label for="email">Email:</label>
+            <input type="text" asp-for="@Model.email" id="email" name="email">
+
+            <label for="is_admin">Admin:</label>
+            <input type="checkbox" id="is_admin" name="isAdmin" value="true" @(Model.IsAdmin == true ? "checked" : "")>
+            <input type="hidden" name="isAdmin" value="false">
+
+            <label for="not_admin">Not Admin:</label>
+            <input type="checkbox" id="not_admin" name="notAdmin" value="true" @(Model.notAdmin == true ? "checked" : "")>
+            <input type="hidden" name="notAdmin" value="false">
+
+
+            <input type="submit" value="Submit">
+        </form>
+    </div>
+</body>
+</html>

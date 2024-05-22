@@ -12,10 +12,13 @@ namespace DashCompany.Pages.InsideCompany.Lawyer
     [BindProperties(SupportsGet = true)]
     public class lwyMainModel : PageModel
     {
+        [BindProperty(SupportsGet = true)]
         public string Fname { get; set; }
 
+        [BindProperty(SupportsGet = true)]
         public string Lname { get; set; }
 
+        [BindProperty(SupportsGet = true)]
         public string companyId { get; set; }
 
         public string paymentGateway { get; set; }

@@ -1,0 +1,108 @@
+﻿@page
+@model DashCompany.Pages.OutsideCompany.fillNewPassModel
+@{
+    Layout = "~/Pages/Shared/customLayout.cshtml";
+
+}
+<html>
+<head>
+    <title>Sign-In | Dash Company</title>
+    <style>
+        .signup-link {
+            font-size: 16px;
+            color: #007BFF;
+            text-decoration: none;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-image: url('/res/law.jpg');
+            background-size: cover;
+            background-position: center;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center; /* Center horizontally */
+            align-items: center; /* Center vertically */
+            min-height: 100vh; /* Ensure the container covers the entire viewport height */
+        }
+
+        .container {
+            max-width: 600px; /* Increased width */
+            padding: 40px;
+            border-radius: 4px;
+            text-align: center;
+            background-color: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            margin: 0 auto; /* Center horizontally */
+        }
+
+        h1 {
+            font-size: 36px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 18px;
+            color: #555;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        label {
+            font-weight: 500;
+            color: #333;
+        }
+
+        .form-control {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            opacity: 0.9;
+            transition: opacity 0.3s ease;
+            border-radius: 4px;
+        }
+
+            .btn:hover {
+                opacity: 1;
+            }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Reset Password | Dash Company</h1>
+        <form method="post">
+            <div class="form-group">
+                <label for="password">Password:</label>
+                <input type="password" id="password" asp-for="@Model.user.password" class="form-control" placeholder="Enter Your Password">
+                <span asp-validation-for="@Model.user.password" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label for="email">Confirm-Password:</label>
+                <input type="password" id="Dpassword" asp-for="@Model.user.Dpassword" asp-rout class="form-control" placeholder="Confirm-Password">
+                <span asp-validation-for="@Model.user.Dpassword" class="text-danger"></span>
+            </div>
+            <button type="submit" class="btn btn-primary">Change My Password</button>
+        </form>
+    </div>
+</body>
+</html>
