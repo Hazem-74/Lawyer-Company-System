@@ -7,14 +7,39 @@
 <!-- Include Chart.js Library -->
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-<div>
-    @foreach (var chartJson in Model.ChartJsons)
-    {
-        <div class="chart-container" style="position: relative; height:80vh; width:95vw" width="400" height="250">
-            <canvas class="chart" data-chart-config="@chartJson"></canvas>
-        </div>
-        <br>
+<style>
+    .content-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+    }
 
+    .chart-container {
+        position: relative;
+        height: 80vh;
+        width: 95vw;
+        max-width: 800px;
+        margin-bottom: 20px;
+    }
+
+    .description {
+        font-size: 1.2em;
+        color: #333;
+        margin-top: 10px;
+        max-width: 800px;
+    }
+</style>
+
+<div class="content-container">
+    @for (int i = 0; i < Model.ChartJsons.Count; i++)
+    {
+        <p class="description"><strong>@DashCompany.Pages.InsideCompany.Statistics.StatisticsModel.Descriptions[i]</strong></p>
+        <div class="chart-container">
+            <canvas class="chart" data-chart-config="@Model.ChartJsons[i]"></canvas>
+        </div>
+       
     }
 </div>
 

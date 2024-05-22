@@ -18,6 +18,7 @@ namespace DashCompany.Pages.InsideCompany.Statistics
         public ChartJs BarChart { get; set; }
         public string ChartJson { get; set; }
         public List<string> ChartJsons { get; set; }
+
         private readonly DB db;
 
         public StatisticsModel(DB db)
@@ -26,7 +27,24 @@ namespace DashCompany.Pages.InsideCompany.Statistics
             ChartJsons = new List<string>();
             this.db = db;
         }
-
+        public static List<string> Descriptions = new List<string>()
+        {
+            "This chart shows the distribution of clients based on their demographics.",
+            "This chart shows the top revenue generating clients over a specific period.",
+            "This chart shows the top performing services based on income generated.",
+            "This chart shows the distribution of service requests across different time periods.",
+            "This chart shows the trends in monthly service requests over a specific period.",
+            "This chart shows the total number of requests received for each service.",
+            "This chart shows the total number of service days used for each service.",
+            "This chart shows the contribution of each service to the total income generated.",
+            "This chart shows the distribution of service durations (in days) for completed services.",
+            "This chart shows the average salary of each employee.",
+            "This chart shows the top performing lawyers based on the number of tasks completed.",
+            "This chart shows the trend in monthly revenue over a specific period.",
+            "This chart shows the average transaction amount per client.",
+            "This chart shows the approval rate for bills sent to clients.",
+            "This chart shows the distribution of bills based on their current status (pending, approved, rejected).",
+        };
         public void OnGet()
         {
             // Call the methods to fetch data and set up the charts
