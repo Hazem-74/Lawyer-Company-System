@@ -7,6 +7,7 @@ using System.Collections.Generic;
 using DashCompany.Models;
 using DashCompany.Models.Shared;
 using DashCompany.Models.JsChart;
+using System.Text.Json;
 
 namespace DashCompany.Pages.InsideCompany.Statistics
 {
@@ -50,10 +51,8 @@ namespace DashCompany.Pages.InsideCompany.Statistics
         {
             try
             {
-                // 1. set up chart options
                 BarChart.type = "bar";
 
-                // 2. separate the received Dictionary data into labels and data arrays
                 var labelsArray = new List<string>();
                 var dataArray = new List<double>();
                 foreach (var data in dataToDisplay)
@@ -63,25 +62,28 @@ namespace DashCompany.Pages.InsideCompany.Statistics
                 }
                 BarChart.data.labels = labelsArray;
 
-                // 3. set up a dataset
                 var firstDataset = new Dataset
                 {
                     label = label,
                     data = dataArray.ToArray(),
-                    backgroundColor = ["rgba(75, 192, 192, 0.2)", "rgba(54, 162, 235, 0.2)"],
+                    backgroundColor = ["rgba(75, 192, 192, 0.2)"],
                     borderColor = ["rgba(75, 192, 192, 1)"],
                     borderWidth = 1
                 };
 
                 BarChart.data.datasets = new List<Dataset> { firstDataset };
 
-                // 4. finally, convert the object to json to be able to inject in HTML code
                 ChartJson = JsonConvert.SerializeObject(BarChart, new JsonSerializerSettings
                 {
                     NullValueHandling = NullValueHandling.Ignore
                 });
-
-                // Add the JSON to the list for rendering multiple charts if necessary
+                // Serialize the BarChart object to JSON using System.Text.Json
+                var options = new System.Text.Json.JsonSerializerOptions
+                {
+                    WriteIndented = true,
+                    IgnoreNullValues = true
+                };
+                ChartJson = System.Text.Json.JsonSerializer.Serialize(BarChart, options);
                 ChartJsons.Add(ChartJson);
             }
             catch (Exception e)

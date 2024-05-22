@@ -3,24 +3,31 @@
 @{
     ViewData["Title"] = "Statistics";
 }
-<!-- Include Chart.js library -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.3/Chart.min.js"></script>
 
-<h2>Statistics</h2>
+<!-- Include Chart.js Library -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-@{
-    int chartCounter = 0;
-    foreach (var chartJson in Model.ChartJsons)
+<div>
+    @foreach (var chartJson in Model.ChartJsons)
     {
-        <canvas id="@($"chart-{chartCounter++}")" width="400" height="400"></canvas>
+        <div class="chart-container" style="position: relative; height:40vh; width:80vw">
+            <canvas class="chart" data-chart-config="@chartJson"></canvas>
+        </div>
     }
-}
+</div>
 
-@section Scripts {
-    <script>
-        @foreach (var chartJson in Model.ChartJsons)
-        {
-            <text>var ctx = document.getElementById("@($"chart-{chartCounter++}")").getContext('2d');
-            var chart = new Chart(ctx, @Html.Raw(chartJson)); </text>
-        }    </script>
-}
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        renderCharts();
+    });
+
+    function renderCharts() {
+        const chartContainers = document.querySelectorAll('.chart-container .chart');
+
+        chartContainers.forEach((container) => {
+            const ctx = container.getContext('2d');
+            const config = JSON.parse(container.dataset.chartConfig);
+            new Chart(ctx, config);
+        });
+    }
+</script>
