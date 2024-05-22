@@ -54,7 +54,6 @@ namespace DashCompany.Pages.InsideCompany.Lawyer
                 {
                     dataTables[i] = db.retrieveSubtasks(dt.Rows[i][0].ToString(), companyId);
                 }
-
                 return Page();
             }
         }
