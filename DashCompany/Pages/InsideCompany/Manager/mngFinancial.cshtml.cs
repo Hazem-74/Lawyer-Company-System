@@ -40,7 +40,13 @@ namespace DashCompany.Pages.InsideCompany.Manager
             db.acceptBill(billId);
             return RedirectToPage();
         }
-
+        public IActionResult OnPostForget()
+        {
+            HttpContext.Session.SetString("companyId", string.Empty);
+            HttpContext.Session.SetString("firstName", string.Empty);
+            HttpContext.Session.SetString("lastName", string.Empty);
+            return RedirectToPage("/OutsideCompany/login");
+        }
         public IActionResult OnPostRejectBill(int billId)
         {
             db.rejectBill(billId);
