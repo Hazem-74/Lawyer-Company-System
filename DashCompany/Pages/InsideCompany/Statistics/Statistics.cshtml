@@ -1,0 +1,26 @@
+﻿@page
+@model DashCompany.Pages.InsideCompany.Statistics.StatisticsModel
+@{
+    ViewData["Title"] = "Statistics";
+}
+<!-- Include Chart.js library -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.3/Chart.min.js"></script>
+
+<h2>Statistics</h2>
+
+@{
+    int chartCounter = 0;
+    foreach (var chartJson in Model.ChartJsons)
+    {
+        <canvas id="@($"chart-{chartCounter++}")" width="400" height="400"></canvas>
+    }
+}
+
+@section Scripts {
+    <script>
+        @foreach (var chartJson in Model.ChartJsons)
+        {
+            <text>var ctx = document.getElementById("@($"chart-{chartCounter++}")").getContext('2d');
+            var chart = new Chart(ctx, @Html.Raw(chartJson)); </text>
+        }    </script>
+}

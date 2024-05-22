@@ -47,7 +47,7 @@ namespace DashCompany.Pages.InsideCompany.Manager
 
             }
             searchString = " ";
-            //========================
+
             if (string.IsNullOrEmpty(HttpContext.Session.GetString("companyId")))
             {
                 return RedirectToPage("/OutsideCompany/login");
@@ -62,8 +62,10 @@ namespace DashCompany.Pages.InsideCompany.Manager
             }
         }
 
-        
-
+        public IActionResult OnPostViewStatistics()
+        {
+            return RedirectToPage("/InsideCompany/Statistics/Statistics");
+        }
         public IActionResult OnPostForget()
         {
             HttpContext.Session.SetString("companyId", string.Empty);
@@ -72,7 +74,7 @@ namespace DashCompany.Pages.InsideCompany.Manager
             return RedirectToPage("/OutsideCompany/login");
         }
 
-        //===================================
+
         private DataTable SearchTable(DataTable dataTable, string searchString)
         {
             DataTable finalTable = dataTable.Clone();

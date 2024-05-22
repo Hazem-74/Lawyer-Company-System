@@ -1012,5 +1012,521 @@ namespace DashCompany.Models.Shared
 
         }
 
+        // Method for Client Demographics Analysis
+        public Dictionary<string, int> GetClientDemographics()
+        {
+            Dictionary<string, int> result = new Dictionary<string, int>();
+
+            try
+            {
+                con.Open();
+                string query = @"
+            SELECT 
+                CAST(Commercial_Office_Name AS VARCHAR) AS Commercial_Office_Name,
+                CAST(COUNT(*) AS INT) AS TotalClients
+            FROM Client_Company
+            GROUP BY Commercial_Office_Name
+            ORDER BY TotalClients DESC";
+
+                SqlCommand cmd = new SqlCommand(query, con);
+                SqlDataReader sdr = cmd.ExecuteReader();
+
+                while (sdr.Read())
+                {
+                    result.Add(sdr["Commercial_Office_Name"].ToString(), (int)sdr["TotalClients"]);
+                }
+            }
+            catch (Exception e)
+            {
+                throw e;
+            }
+            finally { con.Close(); }
+
+            return result;
+        }
+
+        // Method for Top Revenue Generating Clients
+        public Dictionary<string, int> GetTopRevenueGeneratingClients()
+        {
+            Dictionary<string, int> result = new Dictionary<string, int>();
+
+            try
+            {
+                con.Open();
+                string query = @"
+            SELECT 
+                CAST(cName AS VARCHAR) AS cName,
+                CAST(SUM(Amount) AS INT) AS TotalRevenue
+            FROM Bill b
+            JOIN Client_Company c ON b.bClientEmail = c.cEmail
+            GROUP BY cName
+            ORDER BY TotalRevenue DESC";
+
+                SqlCommand cmd = new SqlCommand(query, con);
+                SqlDataReader sdr = cmd.ExecuteReader();
+
+                while (sdr.Read())
+                {
+                    result.Add(sdr["cName"].ToString(), (int)sdr["TotalRevenue"]);
+                }
+            }
+            catch (Exception e)
+            {
+                throw e;
+            }
+            finally { con.Close(); }
+
+            return result;
+        }
+
+        // Method for Top Performing Services
+        public Dictionary<string, int> GetTopPerformingServices()
+        {
+            Dictionary<string, int> result = new Dictionary<string, int>();
+
+            try
+            {
+                con.Open();
+                string query = @"
+            SELECT 
+                CAST(Service_Name AS VARCHAR) AS Service_Name,
+                CAST(SUM(INCOME) AS INT) AS TotalIncome
+            FROM Service
+            GROUP BY Service_Name
+            ORDER BY TotalIncome DESC";
+
+                SqlCommand cmd = new SqlCommand(query, con);
+                SqlDataReader sdr = cmd.ExecuteReader();
+
+                while (sdr.Read())
+                {
+                    result.Add(sdr["Service_Name"].ToString(), (int)sdr["TotalIncome"]);
+                }
+            }
+            catch (Exception e)
+            {
+                throw e;
+            }
+            finally { con.Close(); }
+
+            return result;
+        }
+
+        // Method for Distribution of Service Requests
+        public Dictionary<string, int> GetServiceRequestDistribution()
+        {
+            Dictionary<string, int> result = new Dictionary<string, int>();
+
+            try
+            {
+                con.Open();
+                string query = @"
+            SELECT 
+                CAST(cName AS VARCHAR) AS cName,
+                CAST(COUNT(*) AS INT) AS NumberOfRequests
+            FROM Service s
+            JOIN Client_Company c ON s.sClientEmail = c.cEmail
+            GROUP BY cName
+            ORDER BY NumberOfRequests DESC";
+
+                SqlCommand cmd = new SqlCommand(query, con);
+                SqlDataReader sdr = cmd.ExecuteReader();
+
+                while (sdr.Read())
+                {
+                    result.Add(sdr["cName"].ToString(), (int)sdr["NumberOfRequests"]);
+                }
+            }
+            catch (Exception e)
+            {
+                throw e;
+            }
+            finally { con.Close(); }
+
+            return result;
+        }
+
+        // Method for Monthly Service Request Trends Over Time
+        public Dictionary<string, int> GetMonthlyServiceRequestTrends()
+        {
+            Dictionary<string, int> result = new Dictionary<string, int>();
+
+            try
+            {
+                con.Open();
+                string query = @"
+            SELECT 
+                CAST(MONTH(Start_Date) AS VARCHAR) AS Month,
+                CAST(COUNT(*) AS INT) AS TotalRequests
+            FROM Service
+            WHERE YEAR(Start_Date) = 2024
+            GROUP BY MONTH(Start_Date)
+            ORDER BY Month";
+
+                SqlCommand cmd = new SqlCommand(query, con);
+                SqlDataReader sdr = cmd.ExecuteReader();
+
+                while (sdr.Read())
+                {
+                    result.Add(sdr["Month"].ToString(), (int)sdr["TotalRequests"]);
+                }
+            }
+            catch (Exception e)
+            {
+                throw e;
+            }
+            finally { con.Close(); }
+
+            return result;
+        }
+
+        // Method for Counting Total Requests per Service
+        public Dictionary<string, int> GetTotalRequestsPerService()
+        {
+            Dictionary<string, int> result = new Dictionary<string, int>();
+
+            try
+            {
+                con.Open();
+                string query = @"
+            SELECT
+                CAST(Service_Name AS VARCHAR) AS Service_Name,
+                CAST(COUNT(*) AS INT) AS TotalRequests
+            FROM Service
+            GROUP BY Service_Name";
+
+                SqlCommand cmd = new SqlCommand(query, con);
+                SqlDataReader sdr = cmd.ExecuteReader();
+
+                while (sdr.Read())
+                {
+                    result.Add(sdr["Service_Name"].ToString(), (int)sdr["TotalRequests"]);
+                }
+            }
+            catch (Exception e)
+            {
+                throw e;
+            }
+            finally { con.Close(); }
+
+            return result;
+        }
+
+        // Method for Calculating Total Service Days per Service
+        public Dictionary<string, int> GetTotalServiceDaysPerService()
+        {
+            Dictionary<string, int> result = new Dictionary<string, int>();
+
+            try
+            {
+                con.Open();
+                string query = @"
+            SELECT
+                CAST(Service_Name AS VARCHAR) AS Service_Name,
+                CAST(SUM(DATEDIFF(day, Start_Date, End_Date)) AS INT) AS TotalServiceDays
+            FROM Service
+            GROUP BY Service_Name";
+
+                SqlCommand cmd = new SqlCommand(query, con);
+                SqlDataReader sdr = cmd.ExecuteReader();
+
+                while (sdr.Read())
+                {
+                    result.Add(sdr["Service_Name"].ToString(), (int)sdr["TotalServiceDays"]);
+                }
+            }
+            catch (Exception e)
+            {
+                throw e;
+            }
+            finally { con.Close(); }
+
+            return result;
+        }
+
+        // Method for Service Income Contribution
+        public Dictionary<string, int> GetServiceIncome()
+        {
+            Dictionary<string, int> result = new Dictionary<string, int>();
+
+            try
+            {
+                con.Open();
+                string query = @"
+            SELECT 
+                CAST(Service_Name AS VARCHAR) AS Service_Name,
+                CAST(SUM(INCOME) AS INT) AS TotalIncome
+            FROM Service
+            GROUP BY Service_Name
+            ORDER BY TotalIncome DESC";
+
+                SqlCommand cmd = new SqlCommand(query, con);
+                SqlDataReader reader = cmd.ExecuteReader();
+
+                while (reader.Read())
+                {
+                    string serviceName = reader["Service_Name"].ToString();
+                    int totalIncome = (int)reader["TotalIncome"];
+                    result.Add(serviceName, totalIncome);
+                }
+            }
+            catch (Exception e)
+            {
+                throw e;
+            }
+            finally
+            {
+                con.Close();
+            }
+
+            return result;
+        }
+
+        // Method for Service Duration Analysis
+        public Dictionary<string, int> GetServiceDurationAnalysis()
+        {
+            Dictionary<string, int> result = new Dictionary<string, int>();
+
+            try
+            {
+                con.Open();
+                string query = @"
+            SELECT DISTINCT
+                CAST(Service_Name AS VARCHAR) AS Service_Name,
+                CAST(SUM(DATEDIFF(day, Start_Date, End_Date)) AS INT) AS Total_DurationDays
+            FROM Service
+            GROUP BY Service_Name
+            ORDER BY Total_DurationDays DESC";
+
+                SqlCommand cmd = new SqlCommand(query, con);
+                SqlDataReader sdr = cmd.ExecuteReader();
+
+                while (sdr.Read())
+                {
+                    result.Add(sdr["Service_Name"].ToString(), (int)sdr["Total_DurationDays"]);
+                }
+            }
+            catch (Exception e)
+            {
+                throw e;
+            }
+            finally { con.Close(); }
+
+            return result;
+        }
+
+        // Method for Salary of Employees
+        public List<(string, int)> GetLawyerSalaries()
+        {
+            List<(string , int )> salaries = new List<(string , int )>();
+
+            try
+            {
+                con.Open();
+                string query = @"
+            SELECT 
+                CAST(e.Fname + ' ' + e.Lname AS VARCHAR) AS LawyerName,
+                CAST(Salary AS INT) AS Salary
+            FROM [Lawyer] l
+            INNER JOIN [dbo].[Employee] e ON l.lCompanyId = e.CompanyId 
+            ORDER BY Salary DESC";
+
+                SqlCommand cmd = new SqlCommand(query, con);
+                SqlDataReader reader = cmd.ExecuteReader();
+
+                while (reader.Read())
+                {
+                    string lawyerName = reader["LawyerName"].ToString();
+                    int salary = (int)reader["Salary"];
+                    salaries.Add((lawyerName, salary));
+                }
+            }
+            catch (Exception e)
+            {
+                throw e;
+            }
+            finally
+            {
+                con.Close();
+            }
+
+            return salaries;
+        }
+
+        // Method for Top Performing Lawyers
+        public Dictionary<string, int> GetTopPerformingLawyers()
+        {
+            Dictionary<string, int> result = new Dictionary<string, int>();
+
+            try
+            {
+                con.Open();
+                string query = @"
+            SELECT TOP 10
+                CAST(e.Fname + ' ' + e.Lname AS VARCHAR) AS LawyerName,
+                CAST(COUNT(*) AS INT) AS TotalTasks
+            FROM SubTask s
+            INNER JOIN WORKS_ON w ON s.subTask_Id = w.wTask_Id
+            INNER JOIN Employee e ON w.wCompanyId = e.CompanyId
+            GROUP BY e.Fname, e.Lname
+            ORDER BY TotalTasks DESC;";
+
+                SqlCommand cmd = new SqlCommand(query, con);
+                SqlDataReader reader = cmd.ExecuteReader();
+
+                while (reader.Read())
+                {
+                    string lawyerName = reader["LawyerName"].ToString();
+                    int totalTasks = (int)reader["TotalTasks"];
+                    result.Add(lawyerName, totalTasks);
+                }
+            }
+            catch (Exception e)
+            {
+                throw e;
+            }
+            finally
+            {
+                con.Close();
+            }
+
+            return result;
+        }
+
+        // Method for Bill Status Analysis
+        public Dictionary<string, int> GetBillStatusAnalysis()
+        {
+            Dictionary<string, int> result = new Dictionary<string, int>();
+
+            try
+            {
+                con.Open();
+                string query = @"
+    SELECT 
+        CAST([status] AS VARCHAR) AS [status],
+        CAST(COUNT(*) AS INT) AS TotalBills
+    FROM Bill
+    GROUP BY [status]
+    ORDER BY TotalBills DESC";
+
+                SqlCommand cmd = new SqlCommand(query, con);
+                SqlDataReader sdr = cmd.ExecuteReader();
+
+                while (sdr.Read())
+                {
+                    result.Add(sdr["status"].ToString(), (int)sdr["TotalBills"]);
+                }
+            }
+            catch (Exception e)
+            {
+                throw e;
+            }
+            finally { con.Close(); }
+
+            return result;
+        }
+
+        // Method for Bill Approval Rate
+        public Dictionary<string, int> GetBillApprovalRate()
+        {
+            Dictionary<string, int> result = new Dictionary<string, int>();
+
+            try
+            {
+                con.Open();
+                string query = @"
+    SELECT 
+        CAST(MONTH([Date]) AS VARCHAR) AS Month,
+        CAST(COUNT(*) AS INT) AS TotalBills
+    FROM Bill
+    WHERE YEAR([Date]) = 2024
+    GROUP BY MONTH([Date])
+    ORDER BY Month";
+
+                SqlCommand cmd = new SqlCommand(query, con);
+                SqlDataReader sdr = cmd.ExecuteReader();
+
+                while (sdr.Read())
+                {
+                    result.Add(sdr["Month"].ToString(), (int)sdr["TotalBills"]);
+                }
+            }
+            catch (Exception e)
+            {
+                throw e;
+            }
+            finally { con.Close(); }
+
+            return result;
+        }
+
+        // Method for Average Transaction Amount per Client
+        public Dictionary<string, int> GetAverageTransactionAmountPerClient()
+        {
+            Dictionary<string, int> result = new Dictionary<string, int>();
+
+            try
+            {
+                con.Open();
+                string query = @"
+    SELECT 
+        CAST(cName AS VARCHAR) AS cName,
+        CAST(AVG(Amount) AS INT) AS AverageTransactionAmount
+    FROM Bill b
+    JOIN Client_Company c ON b.bClientEmail = c.cEmail
+    GROUP BY cName
+    ORDER BY AverageTransactionAmount DESC";
+
+                SqlCommand cmd = new SqlCommand(query, con);
+                SqlDataReader sdr = cmd.ExecuteReader();
+
+                while (sdr.Read())
+                {
+                    result.Add(sdr["cName"].ToString(), (int)sdr["AverageTransactionAmount"]);
+                }
+            }
+            catch (Exception e)
+            {
+                throw e;
+            }
+            finally { con.Close(); }
+
+            return result;
+        }
+
+        // Method for Monthly Revenue Trend
+        public Dictionary<string, int> GetMonthlyRevenueTrend()
+        {
+            Dictionary<string, int> result = new Dictionary<string, int>();
+
+            try
+            {
+                con.Open();
+                string query = @"
+    SELECT 
+        CAST(MONTH([Date]) AS VARCHAR) AS Month,
+        CAST(SUM(Amount) AS INT) AS TotalRevenue
+    FROM Bill
+    WHERE [status] = 'approved' AND YEAR([Date]) = 2024
+    GROUP BY MONTH([Date])
+    ORDER BY Month";
+
+                SqlCommand cmd = new SqlCommand(query, con);
+                SqlDataReader sdr = cmd.ExecuteReader();
+
+                while (sdr.Read())
+                {
+                    result.Add(sdr["Month"].ToString(), (int)sdr["TotalRevenue"]);
+                }
+            }
+            catch (Exception e)
+            {
+                throw e;
+            }
+            finally { con.Close(); }
+
+            return result;
+        }
+
     }
 }

@@ -1,0 +1,219 @@
+using ChartExample.Models.Chart;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+using Newtonsoft.Json;
+using System;
+using System.Collections.Generic;
+using DashCompany.Models;
+using DashCompany.Models.Shared;
+using DashCompany.Models.JsChart;
+
+namespace DashCompany.Pages.InsideCompany.Statistics
+{
+    public class StatisticsModel : PageModel
+    {
+        [BindProperty(SupportsGet = true)]
+        public string Lname { get; set; }
+        public ChartJs BarChart { get; set; }
+        public string ChartJson { get; set; }
+        public List<string> ChartJsons { get; set; }
+        private readonly DB db;
+
+        public StatisticsModel(DB db)
+        {
+            BarChart = new ChartJs();
+            ChartJsons = new List<string>();
+            this.db = db;
+        }
+
+        public void OnGet()
+        {
+            // Call the methods to fetch data and set up the charts
+            SetClientDemographicsChart();
+            SetTopRevenueGeneratingClientsChart();
+            SetTopPerformingServicesChart();
+            SetServiceRequestDistributionChart();
+            SetMonthlyServiceRequestTrendsChart();
+            SetTotalRequestsPerServiceChart();
+            SetTotalServiceDaysPerServiceChart();
+            SetServiceIncomeContributionChart();
+            SetServiceDurationAnalysisChart();
+            SetSalaryChart();
+            SetTopPerformingLawyersChart();
+            SetMonthlyRevenueTrendChart();
+            SetAverageTransactionAmountPerClientChart();
+            SetBillApprovalRateChart();
+            SetBillStatusAnalysisChart();
+        }
+
+        private void SetUpBarChart(Dictionary<string, int> dataToDisplay, string label, string yAxisLabel)
+        {
+            try
+            {
+                // 1. set up chart options
+                BarChart.type = "bar";
+
+                // 2. separate the received Dictionary data into labels and data arrays
+                var labelsArray = new List<string>();
+                var dataArray = new List<double>();
+                foreach (var data in dataToDisplay)
+                {
+                    labelsArray.Add(data.Key);
+                    dataArray.Add(data.Value);
+                }
+                BarChart.data.labels = labelsArray;
+
+                // 3. set up a dataset
+                var firstDataset = new Dataset
+                {
+                    label = label,
+                    data = dataArray.ToArray(),
+                    backgroundColor = ["rgba(75, 192, 192, 0.2)", "rgba(54, 162, 235, 0.2)"],
+                    borderColor = ["rgba(75, 192, 192, 1)"],
+                    borderWidth = 1
+                };
+
+                BarChart.data.datasets = new List<Dataset> { firstDataset };
+
+                // 4. finally, convert the object to json to be able to inject in HTML code
+                ChartJson = JsonConvert.SerializeObject(BarChart, new JsonSerializerSettings
+                {
+                    NullValueHandling = NullValueHandling.Ignore
+                });
+
+                // Add the JSON to the list for rendering multiple charts if necessary
+                ChartJsons.Add(ChartJson);
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine("Error initializing the bar chart inside Statistics.cshtml.cs: " + e.Message);
+                throw e;
+            }
+        }
+
+        private void SetUpLineChart(Dictionary<string, int> dataToDisplay, string label, string yAxisLabel)
+        {
+            // Set up the chart here
+        }
+        private void SetUpPieChart(Dictionary<string, int> dataToDisplay, string label, string yAxisLabel)
+        {
+            // Set up the chart here
+        }
+        private void SetUpDogChart(Dictionary<string, int> dataToDisplay, string label, string yAxisLabel)
+        {
+            // Set up the chart here
+        }
+        private void SetUpPolarAreaChart(Dictionary<string, int> dataToDisplay, string label, string yAxisLabel)
+        {
+            // Set up the chart here
+        }
+        private void SetClientDemographicsChart()
+        {
+            var clientDemographics = db.GetClientDemographics();
+            var dataToDisplay = new Dictionary<string, int>(clientDemographics);
+            SetUpBarChart(dataToDisplay, "Client Demographics", "Number of Clients");
+        }
+
+        private void SetTopRevenueGeneratingClientsChart()
+        {
+            var topRevenueClients = db.GetTopRevenueGeneratingClients();
+            var dataToDisplay = new Dictionary<string, int>(topRevenueClients);
+            SetUpBarChart(dataToDisplay, "Top Revenue Generating Clients", "Total Revenue");
+        }
+
+        private void SetTopPerformingServicesChart()
+        {
+            var topServices = db.GetTopPerformingServices();
+            var dataToDisplay = new Dictionary<string, int>(topServices);
+            SetUpBarChart(dataToDisplay, "Top Performing Services", "Total Income");
+        }
+
+        private void SetServiceRequestDistributionChart()
+        {
+            var serviceRequestDistribution = db.GetServiceRequestDistribution();
+            var dataToDisplay = new Dictionary<string, int>(serviceRequestDistribution);
+            SetUpBarChart(dataToDisplay, "Service Request Distribution", "Number of Requests");
+        }
+
+        private void SetMonthlyServiceRequestTrendsChart()
+        {
+            var monthlyTrends = db.GetMonthlyServiceRequestTrends();
+            var dataToDisplay = new Dictionary<string, int>(monthlyTrends);
+            SetUpBarChart(dataToDisplay, "Monthly Service Request Trends", "Number of Requests");
+        }
+
+        private void SetTotalRequestsPerServiceChart()
+        {
+            var totalRequests = db.GetTotalRequestsPerService();
+            var dataToDisplay = new Dictionary<string, int>(totalRequests);
+            SetUpBarChart(dataToDisplay, "Total Requests Per Service", "Number of Requests");
+        }
+
+        private void SetTotalServiceDaysPerServiceChart()
+        {
+            var totalServiceDays = db.GetTotalServiceDaysPerService();
+            var dataToDisplay = new Dictionary<string, int>(totalServiceDays);
+            SetUpBarChart(dataToDisplay, "Total Service Days Per Service", "Total Service Days");
+        }
+
+        private void SetServiceIncomeContributionChart()
+        {
+            var serviceIncomeContribution = db.GetServiceIncome();
+            var dataToDisplay = new Dictionary<string, int>(serviceIncomeContribution);
+            SetUpBarChart(dataToDisplay, "Service Income Contribution", "Total Income");
+        }
+
+        private void SetServiceDurationAnalysisChart()
+        {
+            var serviceDuration = db.GetServiceDurationAnalysis();
+            var dataToDisplay = new Dictionary<string, int>(serviceDuration);
+            SetUpBarChart(dataToDisplay, "Service Duration Analysis", "Duration Days");
+        }
+
+        private void SetSalaryChart()
+        {
+            var salaries = db.GetLawyerSalaries();
+            var dataToDisplay = new Dictionary<string, int>();
+            foreach (var (lawyerName, salary) in salaries)
+            {
+                dataToDisplay.Add(lawyerName, salary);
+            }
+            SetUpBarChart(dataToDisplay, "Average Salary of Employees", "Salary");
+        }
+
+        private void SetTopPerformingLawyersChart()
+        {
+            var topLawyers = db.GetTopPerformingLawyers();
+            var dataToDisplay = new Dictionary<string, int>(topLawyers);
+            SetUpBarChart(dataToDisplay, "Top Performing Lawyers", "Total Tasks");
+        }
+
+        private void SetMonthlyRevenueTrendChart()
+        {
+            var monthlyRevenueTrend = db.GetMonthlyRevenueTrend();
+            var dataToDisplay = new Dictionary<string, int>(monthlyRevenueTrend);
+            SetUpBarChart(dataToDisplay, "Monthly Revenue Trend", "Total Revenue");
+        }
+
+        private void SetAverageTransactionAmountPerClientChart()
+        {
+            var avgTransactionAmount = db.GetAverageTransactionAmountPerClient();
+            var dataToDisplay = new Dictionary<string, int>(avgTransactionAmount);
+            SetUpBarChart(dataToDisplay, "Average Transaction Amount Per Client", "Average Amount");
+        }
+
+        private void SetBillApprovalRateChart()
+        {
+            var billApprovalRate = db.GetBillApprovalRate();
+            var dataToDisplay = new Dictionary<string, int>(billApprovalRate);
+            SetUpBarChart(dataToDisplay, "Bill Approval Rate", "Total Bills");
+        }
+
+        private void SetBillStatusAnalysisChart()
+        {
+            var billStatus = db.GetBillStatusAnalysis();
+            var dataToDisplay = new Dictionary<string, int>(billStatus);
+            SetUpBarChart(dataToDisplay, "Bill Status Analysis", "Total Bills");
+        }
+    }
+}

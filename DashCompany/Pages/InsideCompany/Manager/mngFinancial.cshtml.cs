@@ -30,6 +30,10 @@ namespace DashCompany.Pages.InsideCompany.Manager
                 SearchResults = db.SearchBills(searchTerm);
             }
         }
+        public IActionResult OnPostViewStatistics()
+        {
+            return RedirectToPage("/InsideCompany/Statistics/Statistics");
+        }
 
         public IActionResult OnPostAcceptBill(int billId)
         {

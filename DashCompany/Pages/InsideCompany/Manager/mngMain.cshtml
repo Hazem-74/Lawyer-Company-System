@@ -78,6 +78,11 @@
             <form method="get"></form>
             <h1 class="display-4">Welcome, @Model.Fname @Model.Lname !!</h1> <br>
         </div> <br />
+        <div class="col-md-6 text-right">
+            <form method="post" asp-page-handler="ViewStatistics">
+                <button type="submit" class="btn btn-primary">View Statistics</button>
+            </form>
+        </div>
         <div>
             <form method="post">
                 <button type="submit" class="btn btn-outline-dark" asp-page-handler="Forget">Log out</button>

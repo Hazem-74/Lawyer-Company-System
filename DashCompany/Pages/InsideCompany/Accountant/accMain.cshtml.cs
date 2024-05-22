@@ -5,16 +5,23 @@ using System.Data;
 using System.IO;
 using OfficeOpenXml;
 using OfficeOpenXml.Table;
+using Microsoft.AspNetCore.Http;
 
 namespace DashCompany.Pages.InsideCompany.Accountant
 {
     public class accMainModel : PageModel
     {
         [BindProperty(SupportsGet = true)]
+        public string Fname { get; set; }
+        [BindProperty(SupportsGet = true)]
+        public string Lname { get; set; }
+        [BindProperty(SupportsGet = true)]
         public string SearchTerm { get; set; }
+        [BindProperty(SupportsGet = true)]
+        public string CompanyId { get; set; }
         public DataTable SearchResults { get; set; }
         public DataTable MFt { get; set; } // Pending Bills
-        public DataTable MFt2 { get; set; }
+        public DataTable MFt2 { get; set; } // Bills History
 
         [BindProperty(SupportsGet = true)]
         public string Fname { get; set; }
@@ -35,8 +42,18 @@ namespace DashCompany.Pages.InsideCompany.Accountant
 
         public IActionResult OnGet(string searchTerm)
         {
-            MFt = db.retrieveAccPendingBills();
-            MFt2 = db.retrieveAccBillsHistory();
+            if (string.IsNullOrEmpty(HttpContext.Session.GetString("companyId")))
+            {
+                return RedirectToPage("/OutsideCompany/login");
+            }
+            else
+            {
+                CompanyId = HttpContext.Session.GetString("companyId");
+                Fname = HttpContext.Session.GetString("firstName");
+                Lname = HttpContext.Session.GetString("lastName");
+
+                MFt = db.retrieveAccPendingBills();
+                MFt2 = db.retrieveAccBillsHistory();
 
             if (!string.IsNullOrEmpty(searchTerm))
             {
@@ -71,13 +88,30 @@ namespace DashCompany.Pages.InsideCompany.Accountant
             return RedirectToPage("/OutsideCompany/login");
         }
 
+                if (!string.IsNullOrEmpty(searchTerm))
+                {
+                    SearchTerm = searchTerm;
+                    SearchResults = db.AccSearchDates(searchTerm);
+                    if (SearchResults == null || SearchResults.Rows.Count <= 0)
+                    {
+                        SearchResults = db.AccSearchBills(searchTerm);
+                    }
+                }
+                return Page();
+            }
+        }
+
+        public IActionResult OnPostViewStatistics()
+        {
+            return RedirectToPage("/InsideCompany/Statistics/Statistics");
+        }
 
         public IActionResult OnPostExportToExcel()
         {
             MFt = db.retrieveAccPendingBills();
             MFt2 = db.retrieveAccBillsHistory();
 
-            if (MFt == null || MFt.Rows.Count == 0 && MFt2 == null || MFt2.Rows.Count == 0)
+            if ((MFt == null || MFt.Rows.Count == 0) && (MFt2 == null || MFt2.Rows.Count == 0))
             {
                 // Handle case where no data exists in either MFt or MFt2
                 return Content("No data available to export.");
@@ -108,10 +142,10 @@ namespace DashCompany.Pages.InsideCompany.Accountant
                     }
 
                     // Optional: Autofit columns
-                    pendingBillsSheet.Cells[1, 1].AutoFitColumns();
+                    pendingBillsSheet.Cells[1, 1, MFt.Rows.Count + 1, MFt.Columns.Count].AutoFitColumns();
                 }
 
-                // Populate Bill History sheet (similar logic)
+                // Populate Bill History sheet
                 if (MFt2 != null && MFt2.Rows.Count > 0)
                 {
                     for (int col = 1; col <= MFt2.Columns.Count; col++)
@@ -127,14 +161,14 @@ namespace DashCompany.Pages.InsideCompany.Accountant
                         }
                     }
 
-                    billHistorySheet.Cells[1, 1].AutoFitColumns();
+                    billHistorySheet.Cells[1, 1, MFt2.Rows.Count + 1, MFt2.Columns.Count].AutoFitColumns();
                 }
 
                 using (var memoryStream = new MemoryStream())
                 {
                     package.SaveAs(memoryStream);
                     memoryStream.Seek(0, SeekOrigin.Begin);
-                    return File(memoryStream.ToArray(), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "BillsReport.xlsx"); // Updated filename
+                    return File(memoryStream.ToArray(), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "BillsReport.xlsx");
                 }
             }
         }

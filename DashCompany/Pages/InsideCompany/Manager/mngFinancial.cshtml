@@ -22,6 +22,11 @@
 
         </div>
     </div>
+    <div class="col-md-6 text-right">
+        <form method="post" asp-page-handler="ViewStatistics">
+            <button type="submit" class="btn btn-info">View Statistics</button>
+        </form>
+    </div>
 
     @if (Model.SearchResults != null && Model.SearchResults.Rows.Count > 0)
     {
