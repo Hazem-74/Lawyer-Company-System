@@ -10,7 +10,7 @@ namespace DashCompany.Pages.OutsideCompany
         }
         public IActionResult OnPostGuest()
         {
-            return RedirectToPage("/OutsideCompany/requestForm");
+            return RedirectToPage("/OutsideCompany/Welcome_Client");
         }
         public IActionResult OnPostCompany()
         {

@@ -17,7 +17,169 @@ namespace DashCompany.Models.Shared
 
             con = new SqlConnection(conStr);
         }
-         
+
+        // Getter for Client Comapany Name (Login page)
+        public string GetClientCompanyName(string name)
+        {
+            string companyName = null;
+            string query = "SELECT cName FROM Client_Company WHERE cName = @name";
+
+            using (SqlCommand cmd = new SqlCommand(query, con))
+            {
+                // Use parameters to prevent SQL injection
+                cmd.Parameters.AddWithValue("@name", name);
+
+                try
+                {
+                    con.Open();
+                    object result = cmd.ExecuteScalar();
+                    if (result != null)
+                    {
+                        companyName = result.ToString();
+                    }
+                }
+                catch (SqlException ex)
+                {
+                    
+                    Console.WriteLine(ex.Message);
+                }
+                finally
+                {
+                    con.Close();
+                }
+            }
+
+            return companyName;
+        }
+
+        // Getter for Client Comapany Code (Login page)
+        public string GetReferencedCode(string name)
+        {
+            string clientCode = null;
+            string query = "SELECT Client_Code FROM Client_Company WHERE cName = @name";
+
+            using (SqlCommand cmd = new SqlCommand(query, con))
+            {
+                // Use parameters to prevent SQL injection
+                cmd.Parameters.AddWithValue("@name", name);
+
+                try
+                {
+                    con.Open();
+                    object result = cmd.ExecuteScalar();
+                    if (result != null)
+                    {
+                        clientCode = result.ToString();
+                    }
+                }
+                catch (SqlException ex)
+                {
+                    Console.WriteLine(ex.Message);
+                }
+                finally
+                {
+                    con.Close();
+                }
+            }
+
+            return clientCode;
+        }
+        // Method to get Client Code by email
+        public string GetClientCodeByEmail(string email)
+        {
+            string clientCode = null;
+            string query = "SELECT Client_Code FROM Client_Company WHERE Email = @Email";
+
+            using (SqlCommand cmd = new SqlCommand(query, con))
+            {
+                cmd.Parameters.AddWithValue("@Email", email);
+
+                try
+                {
+                    con.Open();
+                    object result = cmd.ExecuteScalar();
+                    if (result != null)
+                    {
+                        clientCode = result.ToString();
+                    }
+                }
+                catch (SqlException ex)
+                {
+                    Console.WriteLine(ex.Message);
+                }
+                finally
+                {
+                    con.Close();
+                }
+            }
+
+            return clientCode;
+        }
+        // Method to insert data into the User table
+        public void InsertUser(string address, string phoneNumber, string email)
+        {
+            string query = @"INSERT INTO [dbo].[User] ([Address], PhoneNumber, Email)
+                             VALUES (@Address, @PhoneNumber, @Email)";
+
+            using (SqlCommand command = new SqlCommand(query, con))
+            {
+                // Add parameters
+                command.Parameters.AddWithValue("@Address", address);
+                command.Parameters.AddWithValue("@PhoneNumber", phoneNumber);
+                command.Parameters.AddWithValue("@Email", email);
+
+                try
+                {
+                    con.Open();
+                    command.ExecuteNonQuery();
+                }
+                catch (SqlException ex)
+                {
+                    Console.WriteLine(ex.Message);
+                }
+                finally
+                {
+                    con.Close();
+                }
+            }
+        }
+
+        // Method to insert data into the Client_Company table
+        public void InsertInCC(string address, string phoneNumber, string companyName, string companyEmail, string commercialOfficeName, string companyType,
+                               float foreignContributionPercent, string companyStatusDirectors, string boardStatus, int commercialRecordHistory)
+        {
+            string query = @"INSERT INTO [dbo].[Client_Company] (cName, cEmail, Commercial_Office_Name, Commercial_Record_History, 
+                              Foreign_Contribution_percent, Company_Status, Directors_Board_Status, [Type])
+                              VALUES (@cName, @cEmail, @Commercial_Office_Name, @Commercial_Record_History, 
+                              @Foreign_Contribution_percent, @Company_Status, @Directors_Board_Status, @Type)";
+
+            using (SqlCommand command = new SqlCommand(query, con))
+            {
+                // Add parameters
+                command.Parameters.AddWithValue("@cName", companyName);
+                command.Parameters.AddWithValue("@cEmail", companyEmail);
+                command.Parameters.AddWithValue("@Commercial_Office_Name", commercialOfficeName);
+                command.Parameters.AddWithValue("@Commercial_Record_History", commercialRecordHistory);
+                command.Parameters.AddWithValue("@Foreign_Contribution_percent", foreignContributionPercent);
+                command.Parameters.AddWithValue("@Company_Status", companyStatusDirectors);
+                command.Parameters.AddWithValue("@Directors_Board_Status", boardStatus);
+                command.Parameters.AddWithValue("@Type", companyType);
+
+                try
+                {
+                    con.Open();
+                    command.ExecuteNonQuery();
+                }
+                catch (SqlException ex)
+                {
+                    Console.WriteLine(ex.Message);
+                }
+                finally
+                {
+                    con.Close();
+                }
+            }
+        }
         // Getter for Company Id (Login page)
         public string getCmpId(string email)
         {
@@ -930,46 +1092,6 @@ namespace DashCompany.Models.Shared
             return Mang_Main_info_dt;
         }
 
-        public void InsertInCC(string Address, string PhoneNumber, string Company_Name, string Company_Email, string Commercial_Office_Name, string Company_Type,
-           float Foreign_Contribution_Percent, string Company_Status_Directors, string Board_Status,
-           int Commercial_Record_History/*, string Service*/)
-        {
-            con.Open();
-            string Q1 = "insert into [User]\r\n([Address],PhoneNumber,Email) Values(@Address,@PhoneNumber,@Email);";
-            SqlCommand InsertInCC_cmd1 = new SqlCommand(Q1, con);
-            InsertInCC_cmd1.Parameters.AddWithValue("@Address", Address);
-            InsertInCC_cmd1.Parameters.AddWithValue("@PhoneNumber", PhoneNumber);
-            InsertInCC_cmd1.Parameters.AddWithValue("@Email", Company_Email);
-
-
-            string Q2 = "insert into Client_Company\r\n(cName ,cEmail,Commercial_Office_Name ,Type ,Foreign_Contribution_percent ,Company_Status ,Directors_Board_Status ,Commercial_Record_History)\r\nValues (@cName,@cEmail,@Commercial_Office_Name,@Type,@Foreign_Contribution_percent,@Company_Status,@Directors_Board_Status,@Commercial_Record_History);\r\n";
-
-            SqlCommand InsertInCC_cmd2 = new SqlCommand(Q2, con);
-            InsertInCC_cmd2.Parameters.AddWithValue("@cName", Company_Name);
-            InsertInCC_cmd2.Parameters.AddWithValue("@cEmail", Company_Email);
-            InsertInCC_cmd2.Parameters.AddWithValue("@Commercial_Office_Name", Commercial_Office_Name);
-            InsertInCC_cmd2.Parameters.AddWithValue("@Type", Company_Type);
-            InsertInCC_cmd2.Parameters.AddWithValue("@Foreign_Contribution_percent", Foreign_Contribution_Percent);
-            InsertInCC_cmd2.Parameters.AddWithValue("@Company_Status", Company_Status_Directors);
-            InsertInCC_cmd2.Parameters.AddWithValue("@Directors_Board_Status", Board_Status);
-            InsertInCC_cmd2.Parameters.AddWithValue("@Commercial_Record_History", Commercial_Record_History);
-
-            try
-            {
-
-                InsertInCC_cmd1.ExecuteNonQuery();
-                InsertInCC_cmd2.ExecuteNonQuery();
-            }
-            catch (SqlException ex)
-            {
-
-            }
-            finally
-            {
-                con.Close();
-            }
-
-        }
 
         public void acceptBill(int billId)
         {

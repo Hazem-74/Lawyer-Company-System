@@ -6,7 +6,6 @@
 }
 <div>
     <head>
-
         <title>Information Form</title>
         <style>
             body {
@@ -32,14 +31,9 @@
                 color: #333;
             }
 
-            /*             label {
-                            display: block;
-                            margin-bottom: 10px;
-                            color: #333;
-                        } */
-
             input[type="text"],
-            select {
+            select,
+            input[type="number"] {
                 width: 100%;
                 padding: 10px;
                 margin-bottom: 20px;
@@ -61,7 +55,6 @@
                 button:hover {
                     background-color: #B8996F;
                 }
-
         </style>
     </head>
     <body>
@@ -89,47 +82,85 @@
             </div>
 
             <div class="form-floating mb-3">
-                <input type="text" id="type" class="form-control" placeholder="hi" asp-for="@Model.Commercial_Office_Name" required />
-                <label for="type">Commercial Office Name:</label>
+                <select id="companyType" class="form-select" asp-for="@Model.Company_Type" required>
+                    <option value="">Select Company Type</option>
+                    <option value="Contribution">Contribution</option>
+                    <option value="General Partnership">General Partnership</option>
+                    <option value="Liability">Liability</option>
+                    <option value="Limited Partnership">Limited Partnership</option>
+                    <option value="One Person">One Person</option>
+                </select>
+                <label for="companyType">Company Type:</label>
             </div>
 
             <div class="form-floating mb-3">
-                <input type="text" id="type" class="form-control" placeholder="hi" asp-for="@Model.Company_Type" required />
-                <label for="type">Company Type:</label>
+                <select id="commercialOfficeName" class="form-select" asp-for="@Model.Commercial_Office_Name" required>
+                    <option value="">Select Commercial Office Name</option>
+                    <option value="Alexandria">Alexandria</option>
+                    <option value="Aswan">Aswan</option>
+                    <option value="Asyut">Asyut</option>
+                    <option value="Cairo">Cairo</option>
+                    <option value="El-Mahalla El-Kubra">El-Mahalla El-Kubra</option>
+                    <option value="Fayyum">Fayyum</option>
+                    <option value="Giza">Giza</option>
+                    <option value="Ismailia">Ismailia</option>
+                    <option value="Luxor">Luxor</option>
+                    <option value="Mansoura">Mansoura</option>
+                    <option value="Port Said">Port Said</option>
+                    <option value="Shubra El Kheima">Shubra El Kheima</option>
+                    <option value="Suez">Suez</option>
+                    <option value="Tanta">Tanta</option>
+                    <option value="Zagazig">Zagazig</option>
+                </select>
+                <label for="commercialOfficeName">Commercial Office Name:</label>
             </div>
 
             <div class="form-floating mb-3">
-                <input type="text" id="foreignContribution" class="form-control" placeholder="hi" asp-for="@Model.Foreign_Contribution_Percent" required />
+                <input type="number" id="foreignContribution" class="form-control" placeholder="hi" asp-for="@Model.Foreign_Contribution_Percent" min="0" max="100" required />
                 <label for="foreignContribution">Foreign Contribution Percent:</label>
             </div>
 
             <div class="form-floating mb-3">
-                <input type="text" id="companyStatusDirectors" class="form-control" placeholder="hi" asp-for="@Model.Company_Status_Directors" required />
+                <select id="companyStatusDirectors" class="form-select" asp-for="@Model.Company_Status_Directors" required>
+                    <option value="">Select Company Status Directors</option>
+                    <option value="Valid">Valid</option>
+                    <option value="Not Valid">Not Valid</option>
+                </select>
                 <label for="companyStatusDirectors">Company Status Directors:</label>
             </div>
 
             <div class="form-floating mb-3">
-                <input type="text" id="boardStatus" class="form-control" placeholder="hi" asp-for="@Model.Board_Status" required />
+                <select id="boardStatus" class="form-select" asp-for="@Model.Board_Status" required>
+                    <option value="">Select Board Status</option>
+                    <option value="Valid">Valid</option>
+                    <option value="Not Valid">Not Valid</option>
+                </select>
                 <label for="boardStatus">Board Status:</label>
             </div>
 
             <div class="form-floating mb-3">
-                <input type="text" id="commercialRecordHistory" class="form-control" placeholder="hi" asp-for="@Model.Commercial_Record_History" required />
+                <select id="commercialRecordHistory" class="form-select" asp-for="@Model.Commercial_Record_History" required>
+                    <option value="">Select Commercial Record History</option>
+                    <option value="1981">1981</option>
+                    <option value="2017">2017</option>
+                </select>
                 <label for="commercialRecordHistory">Commercial Record History:</label>
             </div>
 
-            <div class="form-floating">
-            <select class="form-select" id="Service" asp-for="@Model.Service"  aria-label=" Choose a Service:">
-            <option selected>Open this select menu</option>
-            <option value="task1">Service 1</option>
-            <option value="task2">Service 2</option>
-            <option value="task3">Service 3</option>
-            </select>
-            <label for="floatingSelect">Choose a Service:</label>
-            </div> 
+            <div class="form-floating mb-3">
+                <select class="form-select" id="Service" asp-for="@Model.Service" required>
+                    <option value="">Choose a Service</option>
+                    <option value="Corporate Finance">Corporate Finance</option>
+                    <option value="Corporate Governance">Corporate Governance</option>
+                    <option value="Corporate Restructuring and Reorganization">Corporate Restructuring and Reorganization</option>
+                    <option value="Incorporation and Business Formation">Incorporation and Business Formation</option>
+                    <option value="Intellectual Property Transactions">Intellectual Property Transactions</option>
+                    <option value="Mergers and Acquisitions (M&A)">Mergers and Acquisitions (M&A)</option>
+                </select>
+                <label for="Service">Choose a Service:</label>
+            </div>
 
             <button type="submit">Submit</button>
         </form>
     </body>
-
 </div>

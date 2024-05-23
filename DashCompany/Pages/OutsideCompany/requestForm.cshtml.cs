@@ -1,13 +1,13 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using System.Data.SqlClient;
 using DashCompany.Models.Shared;
-using System.Data;
-using Microsoft.AspNetCore.Http.HttpResults;
+
 namespace DashCompany.Pages.OutsideCompany
 {
     public class requestFormModel : PageModel
     {
+        private readonly DB _db;
+
         [BindProperty]
         public string PhoneNumber { get; set; }
         [BindProperty]
@@ -20,7 +20,6 @@ namespace DashCompany.Pages.OutsideCompany
         public string Commercial_Office_Name { get; set; }
         [BindProperty]
         public string Company_Type { get; set; }
-
         [BindProperty]
         public float Foreign_Contribution_Percent { get; set; }
         [BindProperty]
@@ -32,11 +31,9 @@ namespace DashCompany.Pages.OutsideCompany
         [BindProperty]
         public string Service { get; set; }
 
-        private DB InsertDB { get; set; }
-
-        public requestFormModel(DB InsertDB)
+        public requestFormModel(DB db)
         {
-            this.InsertDB = InsertDB;
+            _db = db;
         }
 
         public void OnGet()
@@ -46,10 +43,13 @@ namespace DashCompany.Pages.OutsideCompany
 
         public IActionResult OnPost()
         {
-            InsertDB.InsertInCC(Address, PhoneNumber, Company_Name, Company_Email, Commercial_Office_Name, Company_Type, Foreign_Contribution_Percent,
-                Company_Status_Directors, Board_Status, Commercial_Record_History);
 
-            return RedirectToPage("/Index");
+            _db.InsertUser(Address, PhoneNumber, Company_Email);
+            _db.InsertInCC(Address, PhoneNumber, Company_Name, Company_Email, Commercial_Office_Name, Company_Type,
+                            Foreign_Contribution_Percent, Company_Status_Directors, Board_Status, Commercial_Record_History);
+
+
+            return RedirectToPage("/OutsideCompany/Client_Tracking");
         }
     }
 }

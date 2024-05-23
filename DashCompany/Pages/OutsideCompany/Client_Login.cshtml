@@ -1,0 +1,124 @@
+﻿@page
+@model Client_LoginModel
+@{
+    Layout = "~/Pages/Shared/customLayout.cshtml";
+    ViewData["Title"] = "Client login";
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sign-In | Client Company</title>
+    <style>
+        .signup-link {
+            font-size: 16px;
+            color: #007BFF;
+            text-decoration: none;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-image: url('/res/law.jpg');
+            background-size: cover;
+            background-position: center;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 600px;
+            padding: 40px;
+            border-radius: 4px;
+            text-align: center;
+            background-color: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 36px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 18px;
+            color: #555;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        label {
+            font-weight: 500;
+            color: #333;
+        }
+
+        .form-control {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            opacity: 0.9;
+            transition: opacity 0.3s ease;
+            border-radius: 4px;
+        }
+
+            .btn:hover {
+                opacity: 1;
+            }
+
+        .forgot-password-link {
+            font-size: 14px;
+            color: #007BFF;
+            text-decoration: none;
+        }
+
+            .forgot-password-link:hover {
+                text-decoration: underline;
+            }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Sign-In | Client Company</h1>
+        <form method="post">
+            <div class="form-group">
+                <label for="name">Company Name:</label>
+                <input type="text" id="name" asp-for="Client.Name" class="form-control" placeholder="Enter Your Company Name">
+                <span asp-validation-for="Client.Name" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label for="code">Code:</label>
+                <input type="password" id="code" asp-for="Client.Code" class="form-control" placeholder="Enter Your Code">
+                <span asp-validation-for="Client.Code" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <a href="/OutsideCompany/forgetCode" class="forgot-password-link">Forgot Code?</a>
+            </div>
+            <button type="submit" class="btn">Sign-In</button>
+        </form>
+    </div>
+</body>
+</html>

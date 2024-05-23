@@ -31,7 +31,7 @@ namespace DashCompany.Pages.InsideCompany.Statistics
         {
             "The distribution of clients based on their demographics:",
             "The top revenue generating clients over 2024:",
-            "Te top performing services based on income generated:",
+            "The top performing services based on income generated:",
             "The distribution of service requests across time:",
             "The trends in monthly service requests over 2024:",
             "The total number of requests received for each service:",

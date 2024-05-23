@@ -2,6 +2,7 @@
 @model DashCompany.Pages.OutsideCompany.welcomeModel
 @{
     Layout = "~/Pages/Shared/customLayout.cshtml";
+    ViewData["Title"] = "Welcome";
 }
 <!DOCTYPE html>
 <html>
@@ -66,7 +67,7 @@
         <div class="container">
             <h1 class="display-4">Welcome to Dash Company for Law Services</h1>
             <p>We are a leading law firm dedicated to providing exceptional legal services. Join us today!</p>
-            <button type="submit" class="btn btn-primary mt-3" asp-page-handler="Guest">Join as a Guest</button><br>
+            <button type="submit" class="btn btn-primary mt-3" asp-page-handler="Guest">Join as a Client</button><br>
             <button type="submit" class="btn btn-primary mt-3" asp-page-handler="Company">Join as a Company Member</button>
         </div>
     </form>

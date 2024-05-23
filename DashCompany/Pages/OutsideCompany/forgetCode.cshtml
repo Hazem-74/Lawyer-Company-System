@@ -1,0 +1,93 @@
+﻿@page
+@model forgetCodeModel
+@{
+    Layout = "~/Pages/Shared/customLayout.cshtml";
+    ViewData["Title"] = "Forget Code";
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Forget Code | Dash Company</title>
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-image: url('/res/law.jpg');
+            background-size: cover;
+            background-position: center;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 600px;
+            padding: 40px;
+            border-radius: 4px;
+            text-align: center;
+            background-color: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 36px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        label {
+            font-weight: 500;
+            color: #333;
+        }
+
+        .form-control {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            opacity: 0.9;
+            transition: opacity 0.3s ease;
+            border-radius: 4px;
+        }
+
+            .btn:hover {
+                opacity: 1;
+            }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Forget Code | Client Company</h1>
+        <form method="post">
+            <div class="form-group">
+                <label for="email">E-Mail:</label>
+                <input type="email" id="email" asp-for="UserEmail" class="form-control" placeholder="Enter Your Email">
+                <span asp-validation-for="UserEmail" class="text-danger"></span>
+            </div>
+            <button type="submit" class="btn btn-primary mt-3" asp-page-handler="Company">Get My Code</button>
+            <a href="/OutsideCompany/Client_Login" class="btn btn-primary mt-3">Go to Client Login</a>
+
+        </form>
+    </div>
+</body>
+</html>
