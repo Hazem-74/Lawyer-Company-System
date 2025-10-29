@@ -1,6 +1,69 @@
 ﻿@page
+@using System.Data;
 @model DashCompany.Pages.OutsideCompany.Client_TrackingModel
 @{
     Layout = "~/Pages/Shared/customLayout.cshtml";
     ViewData["Title"] = "Tracking Page";
 }
+
+<div class="container mt-5">
+    <div class="d-flex justify-content-between mb-4">
+        <h1 class="text-center">Client Tracking</h1>
+        <form method="post" asp-page-handler="RequestForm">
+            <button type="submit" class="btn btn-outline-primary">New Service Request</button>
+        </form>
+    </div>
+
+    <div class="container">
+        <div class="bg-light p-4">
+            <h1 class="display-4">Welcome, @Model.ClientCompanyName !!</h1>
+            <p class="lead">Client Code: @Model.ClientCompanyCode</p>
+        </div>
+        <br />
+    </div>
+
+    <div class="row mt-4 justify-content-end">
+        <div class="col-md-12 text-right">
+            <form method="post" asp-page-handler="LogOut">
+                <button type="submit" class="btn btn-outline-dark">Log out</button>
+            </form>
+            <br />
+        </div>
+    </div>
+
+    <div class="row mt-4 justify-content-end">
+        <div class="col-md-6 text-right">
+            <h2>Search Services</h2>
+            <form method="get">
+                <div class="input-group input-group-sm w-50">
+                    <input type="text" class="form-control form-control-sm" name="searchTerm" placeholder="Search..." value="@Model.SearchTerm">
+                    <div class="input-group-append">
+                        <button class="btn btn-outline-secondary btn-sm" type="submit">Search</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-md-12">
+            <h2>Service Information</h2>
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Service ID</th>
+                        <th>Service Name</th>
+                        <th>Required Document</th>
+                        <th>Cost</th>
+                        <th>Start Date</th>
+                        <th>End Date</th>
+                        <th>Lawyer Name</th>
+                        <th>Lawyer Phone Number</th>
+                        <th>Client Company Name</th>
+                    </tr>
+                </thead>
+
+            </table>
+        </div>
+    </div>
+</div>

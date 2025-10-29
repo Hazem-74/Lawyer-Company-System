@@ -104,15 +104,16 @@
     <div class="container">
         <h1>Sign-In | Client Company</h1>
         <form method="post">
+            <div asp-validation-summary="ModelOnly" class="validation-summary-errors"></div>
             <div class="form-group">
                 <label for="name">Company Name:</label>
-                <input type="text" id="name" asp-for="Client.Name" class="form-control" placeholder="Enter Your Company Name">
-                <span asp-validation-for="Client.Name" class="text-danger"></span>
+                <input type="text" id="name" asp-for="Name" class="form-control" placeholder="Enter Your Company Name">
+                <span asp-validation-for="Name" class="text-danger"></span>
             </div>
             <div class="form-group">
                 <label for="code">Code:</label>
-                <input type="password" id="code" asp-for="Client.Code" class="form-control" placeholder="Enter Your Code">
-                <span asp-validation-for="Client.Code" class="text-danger"></span>
+                <input type="password" id="code" asp-for="Code" class="form-control" placeholder="Enter Your Code">
+                <span asp-validation-for="Code" class="text-danger"></span>
             </div>
             <div class="form-group">
                 <a href="/OutsideCompany/forgetCode" class="forgot-password-link">Forgot Code?</a>

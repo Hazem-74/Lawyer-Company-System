@@ -13,7 +13,7 @@ namespace DashCompany.Models.Shared
         public SqlConnection con { get; set; }
         public DB()
         {
-            string conStr = "Data Source=LAPTOP-T1233ON9\\MSSQLSERVER01;Initial Catalog=Test9;Integrated Security=True;";
+            string conStr = "Data Source=LAPTOP-RMBOC420;Initial Catalog=Test9;Integrated Security=True;Encrypt=False";
 
             con = new SqlConnection(conStr);
         }
@@ -84,6 +84,39 @@ namespace DashCompany.Models.Shared
 
             return clientCode;
         }
+
+        public string GetcLIENTEmail(string name)
+        {
+            string clientCode = null;
+            string query = "SELECT cEmail FROM Client_Company WHERE cName = @name";
+
+            using (SqlCommand cmd = new SqlCommand(query, con))
+            {
+                // Use parameters to prevent SQL injection
+                cmd.Parameters.AddWithValue("@name", name);
+
+                try
+                {
+                    con.Open();
+                    object result = cmd.ExecuteScalar();
+                    if (result != null)
+                    {
+                        clientCode = result.ToString();
+                    }
+                }
+                catch (SqlException ex)
+                {
+                    Console.WriteLine(ex.Message);
+                }
+                finally
+                {
+                    con.Close();
+                }
+            }
+
+            return clientCode;
+        }
+        // Method to get Client Code by email
         // Method to get Client Code by email
         public string GetClientCodeByEmail(string email)
         {
@@ -180,6 +213,132 @@ namespace DashCompany.Models.Shared
                 }
             }
         }
+
+        //Method to insert service
+        public void InsertService(string service, string clientEmail)
+        {
+            string query = @"
+        INSERT INTO Service (Service_Name, sClientEmail)
+        VALUES (@ServiceName, @ClientEmail)
+    ";
+
+            using (SqlCommand command = new SqlCommand(query, con))
+            {
+                command.Parameters.AddWithValue("@ServiceName", service);
+                command.Parameters.AddWithValue("@ClientEmail", clientEmail);
+
+                try
+                {
+                    con.Open();
+                    command.ExecuteNonQuery();
+                }
+                catch (SqlException ex)
+                {
+                    Console.WriteLine(ex.Message);
+                }
+                finally
+                {
+                    con.Close();
+                }
+            }
+        }
+
+        // Method to get service info by client company name
+        /*public DataTable GetServiceInfoByClientCompanyName(string clientCompanyName)
+        {
+            DataTable dt = new DataTable();
+            string query = @"
+        SELECT 
+            s.Service_ID,
+            s.Service_Name,
+            s.Required_Document,
+            s.Cost,
+            s.Start_Date,
+            s.End_Date,
+            CONCAT(e.Fname, ' ', e.Lname) AS Lawyer_Name,
+            u.PhoneNumber,
+            cc.cName AS Client_Company_Name
+        FROM 
+            Service s
+        INNER JOIN 
+            SubTask st ON s.Service_ID = st.tServiceId
+        INNER JOIN 
+            WORKS_ON wo ON st.subTask_Id = wo.wTask_Id
+        INNER JOIN 
+            Lawyer l ON wo.wCompanyId = l.lCompanyId
+        INNER JOIN 
+            Employee e ON l.lCompanyId = e.CompanyId
+        INNER JOIN 
+            [User] u ON e.eEmail = u.Email
+        INNER JOIN 
+            Client_Company cc ON s.sClientEmail = cc.cEmail
+        WHERE cc.cName = @ClientCompanyName";
+
+                try
+                {
+                    con.Open();
+                    SqlCommand cmd = new SqlCommand(query, con);
+                    cmd.Parameters.AddWithValue("@ClientCompanyName", clientCompanyName);
+                    dt.Load(cmd.ExecuteReader());
+                }
+                catch (SqlException ex)
+                {
+                    // Handle exceptions
+                    Console.WriteLine("Error: " + ex.Message);
+                }
+
+            return dt;
+        }*/
+        public DataTable GetServiceInfoByClientCompanyName()
+        {
+            DataTable dt = new DataTable();
+            string query = @"
+        SELECT 
+            s.Service_ID,
+            s.Service_Name,
+            s.Required_Document,
+            s.Cost,
+            s.Start_Date,
+            s.End_Date,
+            CONCAT(e.Fname, ' ', e.Lname) AS Lawyer_Name,
+            u.PhoneNumber,
+            cc.cName AS Client_Company_Name
+        FROM 
+            Service s
+        INNER JOIN 
+            SubTask st ON s.Service_ID = st.tServiceId
+        INNER JOIN 
+            WORKS_ON wo ON st.subTask_Id = wo.wTask_Id
+        INNER JOIN 
+            Lawyer l ON wo.wCompanyId = l.lCompanyId
+        INNER JOIN 
+            Employee e ON l.lCompanyId = e.CompanyId
+        INNER JOIN 
+            [User] u ON e.eEmail = u.Email
+        INNER JOIN 
+            Client_Company cc ON s.sClientEmail = cc.cEmail
+        WHERE cc.cName = Sphinx Electronics";
+
+                try
+                {
+                    con.Open();
+                    SqlCommand cmd = new SqlCommand(query, con);
+                    dt.Load(cmd.ExecuteReader());
+                }
+                catch (SqlException ex)
+                {
+                    // Handle exceptions
+                    Console.WriteLine("Error: " + ex.Message);
+                }
+            finally
+            {
+                con.Close();
+            }
+            
+
+            return dt;
+        }
+
         // Getter for Company Id (Login page)
         public string getCmpId(string email)
         {
@@ -689,7 +848,6 @@ namespace DashCompany.Models.Shared
                 SqlCommand cmd = new SqlCommand(query, con);
                 DateTime currentDate = DateTime.Today;
                 string formattedDate = currentDate.ToString("yyyy-MM-dd");
-
                 SqlCommand cmd2 = new SqlCommand(query2, con);
 
                 dt.Load(cmd2.ExecuteReader());

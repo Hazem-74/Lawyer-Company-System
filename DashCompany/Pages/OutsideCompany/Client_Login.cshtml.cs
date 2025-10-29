@@ -12,13 +12,18 @@ namespace DashCompany.Pages.OutsideCompany
         public Client_LoginModel()
         {
             _db = new DB();
+            Client = new clntUser(); // Initialize the Client property
         }
 
         [BindProperty]
-        public ClientLogin Client { get; set; }
+        public string Name { get; set; }
+        [BindProperty]
+        public string Code { get; set; }
+        public clntUser Client { get; set; }
 
         public void OnGet()
         {
+
         }
 
         public IActionResult OnPost()
@@ -28,12 +33,16 @@ namespace DashCompany.Pages.OutsideCompany
                 return Page();
             }
 
-            string clientCode = _db.GetReferencedCode(Client.Name);
+            string clientCode = _db.GetReferencedCode(Name);
 
-            if (clientCode == Client.Code)
+            if (clientCode == Code)
             {
-                // Redirect to a secure page or dashboard
-                return RedirectToPage("/OutsideCompany/requestForm");
+                Client.ClientName = _db.GetClientCompanyName(Name);
+                Client.ClientCode = clientCode;
+                HttpContext.Session.SetString("ClientName",Name);
+                HttpContext.Session.SetString("ClientCode", Code);
+
+                return RedirectToPage("/OutsideCompany/Client_Tracking");
             }
             else
             {
@@ -41,14 +50,5 @@ namespace DashCompany.Pages.OutsideCompany
                 return Page();
             }
         }
-    }
-
-    public class ClientLogin
-    {
-        [Required]
-        public string Name { get; set; }
-
-        [Required]
-        public string Code { get; set; }
     }
 }

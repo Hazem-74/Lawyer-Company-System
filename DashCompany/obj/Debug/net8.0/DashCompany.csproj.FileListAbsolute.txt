@@ -1,0 +1,168 @@
+C:\Users\LENOVO\Desktop\DashCompany\DashCompany\bin\Debug\net8.0\appsettings.Development.json
+C:\Users\LENOVO\Desktop\DashCompany\DashCompany\bin\Debug\net8.0\appsettings.json
+C:\Users\LENOVO\Desktop\DashCompany\DashCompany\bin\Debug\net8.0\libman.json
+C:\Users\LENOVO\Desktop\DashCompany\DashCompany\bin\Debug\net8.0\DashCompany.staticwebassets.runtime.json
+C:\Users\LENOVO\Desktop\DashCompany\DashCompany\bin\Debug\net8.0\DashCompany.exe
+C:\Users\LENOVO\Desktop\DashCompany\DashCompany\bin\Debug\net8.0\DashCompany.deps.json
+C:\Users\LENOVO\Desktop\DashCompany\DashCompany\bin\Debug\net8.0\DashCompany.runtimeconfig.json
+C:\Users\LENOVO\Desktop\DashCompany\DashCompany\bin\Debug\net8.0\DashCompany.dll
+C:\Users\LENOVO\Desktop\DashCompany\DashCompany\bin\Debug\net8.0\DashCompany.pdb
+C:\Users\LENOVO\Desktop\DashCompany\DashCompany\bin\Debug\net8.0\Newtonsoft.Json.dll
+C:\Users\LENOVO\Desktop\DashCompany\DashCompany\bin\Debug\net8.0\System.Data.SqlClient.dll
+C:\Users\LENOVO\Desktop\DashCompany\DashCompany\bin\Debug\net8.0\runtimes\win-arm64\native\sni.dll
+C:\Users\LENOVO\Desktop\DashCompany\DashCompany\bin\Debug\net8.0\runtimes\win-x64\native\sni.dll
+C:\Users\LENOVO\Desktop\DashCompany\DashCompany\bin\Debug\net8.0\runtimes\win-x86\native\sni.dll
+C:\Users\LENOVO\Desktop\DashCompany\DashCompany\bin\Debug\net8.0\runtimes\unix\lib\netcoreapp2.1\System.Data.SqlClient.dll
+C:\Users\LENOVO\Desktop\DashCompany\DashCompany\bin\Debug\net8.0\runtimes\win\lib\netcoreapp2.1\System.Data.SqlClient.dll
+C:\Users\LENOVO\Desktop\DashCompany\DashCompany\obj\Debug\net8.0\DashCompany.csproj.AssemblyReference.cache
+C:\Users\LENOVO\Desktop\DashCompany\DashCompany\obj\Debug\net8.0\DashCompany.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\LENOVO\Desktop\DashCompany\DashCompany\obj\Debug\net8.0\DashCompany.AssemblyInfoInputs.cache
+C:\Users\LENOVO\Desktop\DashCompany\DashCompany\obj\Debug\net8.0\DashCompany.AssemblyInfo.cs
+C:\Users\LENOVO\Desktop\DashCompany\DashCompany\obj\Debug\net8.0\DashCompany.csproj.CoreCompileInputs.cache
+C:\Users\LENOVO\Desktop\DashCompany\DashCompany\obj\Debug\net8.0\DashCompany.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\LENOVO\Desktop\DashCompany\DashCompany\obj\Debug\net8.0\DashCompany.RazorAssemblyInfo.cache
+C:\Users\LENOVO\Desktop\DashCompany\DashCompany\obj\Debug\net8.0\DashCompany.RazorAssemblyInfo.cs
+C:\Users\LENOVO\Desktop\DashCompany\DashCompany\obj\Debug\net8.0\DashCompany.sourcelink.json
+C:\Users\LENOVO\Desktop\DashCompany\DashCompany\obj\Debug\net8.0\staticwebassets.build.json
+C:\Users\LENOVO\Desktop\DashCompany\DashCompany\obj\Debug\net8.0\staticwebassets.development.json
+C:\Users\LENOVO\Desktop\DashCompany\DashCompany\obj\Debug\net8.0\staticwebassets\msbuild.DashCompany.Microsoft.AspNetCore.StaticWebAssets.props
+C:\Users\LENOVO\Desktop\DashCompany\DashCompany\obj\Debug\net8.0\staticwebassets\msbuild.build.DashCompany.props
+C:\Users\LENOVO\Desktop\DashCompany\DashCompany\obj\Debug\net8.0\staticwebassets\msbuild.buildMultiTargeting.DashCompany.props
+C:\Users\LENOVO\Desktop\DashCompany\DashCompany\obj\Debug\net8.0\staticwebassets\msbuild.buildTransitive.DashCompany.props
+C:\Users\LENOVO\Desktop\DashCompany\DashCompany\obj\Debug\net8.0\staticwebassets.pack.json
+C:\Users\LENOVO\Desktop\DashCompany\DashCompany\obj\Debug\net8.0\scopedcss\Pages\Shared\_Layout.cshtml.rz.scp.css
+C:\Users\LENOVO\Desktop\DashCompany\DashCompany\obj\Debug\net8.0\scopedcss\bundle\DashCompany.styles.css
+C:\Users\LENOVO\Desktop\DashCompany\DashCompany\obj\Debug\net8.0\scopedcss\projectbundle\DashCompany.bundle.scp.css
+C:\Users\LENOVO\Desktop\DashCompany\DashCompany\obj\Debug\net8.0\DashComp.BD95B352.Up2Date
+C:\Users\LENOVO\Desktop\DashCompany\DashCompany\obj\Debug\net8.0\DashCompany.dll
+C:\Users\LENOVO\Desktop\DashCompany\DashCompany\obj\Debug\net8.0\refint\DashCompany.dll
+C:\Users\LENOVO\Desktop\DashCompany\DashCompany\obj\Debug\net8.0\DashCompany.pdb
+C:\Users\LENOVO\Desktop\DashCompany\DashCompany\obj\Debug\net8.0\DashCompany.genruntimeconfig.cache
+C:\Users\LENOVO\Desktop\DashCompany\DashCompany\obj\Debug\net8.0\ref\DashCompany.dll
+C:\Users\LENOVO\Desktop\DashCompany\DashCompany\bin\Debug\net8.0\Azure.Core.dll
+C:\Users\LENOVO\Desktop\DashCompany\DashCompany\bin\Debug\net8.0\Azure.Identity.dll
+C:\Users\LENOVO\Desktop\DashCompany\DashCompany\bin\Debug\net8.0\Microsoft.Bcl.AsyncInterfaces.dll
+C:\Users\LENOVO\Desktop\DashCompany\DashCompany\bin\Debug\net8.0\Microsoft.Data.SqlClient.dll
+C:\Users\LENOVO\Desktop\DashCompany\DashCompany\bin\Debug\net8.0\Microsoft.Identity.Client.dll
+C:\Users\LENOVO\Desktop\DashCompany\DashCompany\bin\Debug\net8.0\Microsoft.Identity.Client.Extensions.Msal.dll
+C:\Users\LENOVO\Desktop\DashCompany\DashCompany\bin\Debug\net8.0\Microsoft.IdentityModel.Abstractions.dll
+C:\Users\LENOVO\Desktop\DashCompany\DashCompany\bin\Debug\net8.0\Microsoft.IdentityModel.JsonWebTokens.dll
+C:\Users\LENOVO\Desktop\DashCompany\DashCompany\bin\Debug\net8.0\Microsoft.IdentityModel.Logging.dll
+C:\Users\LENOVO\Desktop\DashCompany\DashCompany\bin\Debug\net8.0\Microsoft.IdentityModel.Protocols.dll
+C:\Users\LENOVO\Desktop\DashCompany\DashCompany\bin\Debug\net8.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+C:\Users\LENOVO\Desktop\DashCompany\DashCompany\bin\Debug\net8.0\Microsoft.IdentityModel.Tokens.dll
+C:\Users\LENOVO\Desktop\DashCompany\DashCompany\bin\Debug\net8.0\Microsoft.SqlServer.Server.dll
+C:\Users\LENOVO\Desktop\DashCompany\DashCompany\bin\Debug\net8.0\System.Configuration.ConfigurationManager.dll
+C:\Users\LENOVO\Desktop\DashCompany\DashCompany\bin\Debug\net8.0\System.IdentityModel.Tokens.Jwt.dll
+C:\Users\LENOVO\Desktop\DashCompany\DashCompany\bin\Debug\net8.0\System.Memory.Data.dll
+C:\Users\LENOVO\Desktop\DashCompany\DashCompany\bin\Debug\net8.0\System.Runtime.Caching.dll
+C:\Users\LENOVO\Desktop\DashCompany\DashCompany\bin\Debug\net8.0\System.Security.Cryptography.ProtectedData.dll
+C:\Users\LENOVO\Desktop\DashCompany\DashCompany\bin\Debug\net8.0\de\Microsoft.Data.SqlClient.resources.dll
+C:\Users\LENOVO\Desktop\DashCompany\DashCompany\bin\Debug\net8.0\es\Microsoft.Data.SqlClient.resources.dll
+C:\Users\LENOVO\Desktop\DashCompany\DashCompany\bin\Debug\net8.0\fr\Microsoft.Data.SqlClient.resources.dll
+C:\Users\LENOVO\Desktop\DashCompany\DashCompany\bin\Debug\net8.0\it\Microsoft.Data.SqlClient.resources.dll
+C:\Users\LENOVO\Desktop\DashCompany\DashCompany\bin\Debug\net8.0\ja\Microsoft.Data.SqlClient.resources.dll
+C:\Users\LENOVO\Desktop\DashCompany\DashCompany\bin\Debug\net8.0\ko\Microsoft.Data.SqlClient.resources.dll
+C:\Users\LENOVO\Desktop\DashCompany\DashCompany\bin\Debug\net8.0\pt-BR\Microsoft.Data.SqlClient.resources.dll
+C:\Users\LENOVO\Desktop\DashCompany\DashCompany\bin\Debug\net8.0\ru\Microsoft.Data.SqlClient.resources.dll
+C:\Users\LENOVO\Desktop\DashCompany\DashCompany\bin\Debug\net8.0\zh-Hans\Microsoft.Data.SqlClient.resources.dll
+C:\Users\LENOVO\Desktop\DashCompany\DashCompany\bin\Debug\net8.0\zh-Hant\Microsoft.Data.SqlClient.resources.dll
+C:\Users\LENOVO\Desktop\DashCompany\DashCompany\bin\Debug\net8.0\runtimes\unix\lib\net8.0\Microsoft.Data.SqlClient.dll
+C:\Users\LENOVO\Desktop\DashCompany\DashCompany\bin\Debug\net8.0\runtimes\win\lib\net8.0\Microsoft.Data.SqlClient.dll
+C:\Users\LENOVO\Desktop\DashCompany\DashCompany\bin\Debug\net8.0\runtimes\win-arm\native\Microsoft.Data.SqlClient.SNI.dll
+C:\Users\LENOVO\Desktop\DashCompany\DashCompany\bin\Debug\net8.0\runtimes\win-arm64\native\Microsoft.Data.SqlClient.SNI.dll
+C:\Users\LENOVO\Desktop\DashCompany\DashCompany\bin\Debug\net8.0\runtimes\win-x64\native\Microsoft.Data.SqlClient.SNI.dll
+C:\Users\LENOVO\Desktop\DashCompany\DashCompany\bin\Debug\net8.0\runtimes\win-x86\native\Microsoft.Data.SqlClient.SNI.dll
+C:\Users\LENOVO\Desktop\DashCompany\DashCompany\bin\Debug\net8.0\runtimes\win\lib\net8.0\System.Runtime.Caching.dll
+C:\Users\LENOVO\Desktop\DashCompany\DashCompany\bin\Debug\net8.0\EPPlus.dll
+C:\Users\LENOVO\Desktop\DashCompany\DashCompany\bin\Debug\net8.0\EPPlus.Interfaces.dll
+C:\Users\LENOVO\Desktop\DashCompany\DashCompany\bin\Debug\net8.0\EPPlus.System.Drawing.dll
+C:\Users\LENOVO\Desktop\DashCompany\DashCompany\bin\Debug\net8.0\Microsoft.IO.RecyclableMemoryStream.dll
+C:\Users\LENOVO\Desktop\DashCompany\DashCompany\bin\Debug\net8.0\Microsoft.Win32.SystemEvents.dll
+C:\Users\LENOVO\Desktop\DashCompany\DashCompany\bin\Debug\net8.0\System.Drawing.Common.dll
+C:\Users\LENOVO\Desktop\DashCompany\DashCompany\bin\Debug\net8.0\runtimes\win\lib\net7.0\Microsoft.Win32.SystemEvents.dll
+C:\Users\LENOVO\Desktop\DashCompany\DashCompany\bin\Debug\net8.0\runtimes\win\lib\net7.0\System.Drawing.Common.dll
+F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany\bin\Debug\net8.0\appsettings.Development.json
+F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany\bin\Debug\net8.0\appsettings.json
+F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany\bin\Debug\net8.0\libman.json
+F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany\bin\Debug\net8.0\DashCompany.staticwebassets.runtime.json
+F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany\bin\Debug\net8.0\DashCompany.exe
+F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany\bin\Debug\net8.0\DashCompany.deps.json
+F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany\bin\Debug\net8.0\DashCompany.runtimeconfig.json
+F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany\bin\Debug\net8.0\DashCompany.dll
+F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany\bin\Debug\net8.0\DashCompany.pdb
+F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany\bin\Debug\net8.0\Azure.Core.dll
+F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany\bin\Debug\net8.0\Azure.Identity.dll
+F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany\bin\Debug\net8.0\EPPlus.dll
+F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany\bin\Debug\net8.0\EPPlus.Interfaces.dll
+F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany\bin\Debug\net8.0\EPPlus.System.Drawing.dll
+F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany\bin\Debug\net8.0\Microsoft.Bcl.AsyncInterfaces.dll
+F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany\bin\Debug\net8.0\Microsoft.Data.SqlClient.dll
+F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany\bin\Debug\net8.0\Microsoft.Identity.Client.dll
+F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany\bin\Debug\net8.0\Microsoft.Identity.Client.Extensions.Msal.dll
+F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany\bin\Debug\net8.0\Microsoft.IdentityModel.Abstractions.dll
+F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany\bin\Debug\net8.0\Microsoft.IdentityModel.JsonWebTokens.dll
+F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany\bin\Debug\net8.0\Microsoft.IdentityModel.Logging.dll
+F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany\bin\Debug\net8.0\Microsoft.IdentityModel.Protocols.dll
+F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany\bin\Debug\net8.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany\bin\Debug\net8.0\Microsoft.IdentityModel.Tokens.dll
+F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany\bin\Debug\net8.0\Microsoft.IO.RecyclableMemoryStream.dll
+F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany\bin\Debug\net8.0\Microsoft.SqlServer.Server.dll
+F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany\bin\Debug\net8.0\Microsoft.Win32.SystemEvents.dll
+F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany\bin\Debug\net8.0\Newtonsoft.Json.dll
+F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany\bin\Debug\net8.0\System.Configuration.ConfigurationManager.dll
+F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany\bin\Debug\net8.0\System.Data.SqlClient.dll
+F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany\bin\Debug\net8.0\System.Drawing.Common.dll
+F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany\bin\Debug\net8.0\System.IdentityModel.Tokens.Jwt.dll
+F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany\bin\Debug\net8.0\System.Memory.Data.dll
+F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany\bin\Debug\net8.0\System.Runtime.Caching.dll
+F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany\bin\Debug\net8.0\System.Security.Cryptography.ProtectedData.dll
+F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany\bin\Debug\net8.0\de\Microsoft.Data.SqlClient.resources.dll
+F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany\bin\Debug\net8.0\es\Microsoft.Data.SqlClient.resources.dll
+F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany\bin\Debug\net8.0\fr\Microsoft.Data.SqlClient.resources.dll
+F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany\bin\Debug\net8.0\it\Microsoft.Data.SqlClient.resources.dll
+F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany\bin\Debug\net8.0\ja\Microsoft.Data.SqlClient.resources.dll
+F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany\bin\Debug\net8.0\ko\Microsoft.Data.SqlClient.resources.dll
+F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany\bin\Debug\net8.0\pt-BR\Microsoft.Data.SqlClient.resources.dll
+F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany\bin\Debug\net8.0\ru\Microsoft.Data.SqlClient.resources.dll
+F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany\bin\Debug\net8.0\zh-Hans\Microsoft.Data.SqlClient.resources.dll
+F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany\bin\Debug\net8.0\zh-Hant\Microsoft.Data.SqlClient.resources.dll
+F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany\bin\Debug\net8.0\runtimes\unix\lib\net8.0\Microsoft.Data.SqlClient.dll
+F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany\bin\Debug\net8.0\runtimes\win\lib\net8.0\Microsoft.Data.SqlClient.dll
+F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany\bin\Debug\net8.0\runtimes\win-arm\native\Microsoft.Data.SqlClient.SNI.dll
+F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany\bin\Debug\net8.0\runtimes\win-arm64\native\Microsoft.Data.SqlClient.SNI.dll
+F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany\bin\Debug\net8.0\runtimes\win-x64\native\Microsoft.Data.SqlClient.SNI.dll
+F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany\bin\Debug\net8.0\runtimes\win-x86\native\Microsoft.Data.SqlClient.SNI.dll
+F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany\bin\Debug\net8.0\runtimes\win\lib\net7.0\Microsoft.Win32.SystemEvents.dll
+F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany\bin\Debug\net8.0\runtimes\win-arm64\native\sni.dll
+F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany\bin\Debug\net8.0\runtimes\win-x64\native\sni.dll
+F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany\bin\Debug\net8.0\runtimes\win-x86\native\sni.dll
+F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany\bin\Debug\net8.0\runtimes\unix\lib\netcoreapp2.1\System.Data.SqlClient.dll
+F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany\bin\Debug\net8.0\runtimes\win\lib\netcoreapp2.1\System.Data.SqlClient.dll
+F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany\bin\Debug\net8.0\runtimes\win\lib\net7.0\System.Drawing.Common.dll
+F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany\bin\Debug\net8.0\runtimes\win\lib\net8.0\System.Runtime.Caching.dll
+F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany\obj\Debug\net8.0\DashCompany.csproj.AssemblyReference.cache
+F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany\obj\Debug\net8.0\DashCompany.GeneratedMSBuildEditorConfig.editorconfig
+F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany\obj\Debug\net8.0\DashCompany.AssemblyInfoInputs.cache
+F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany\obj\Debug\net8.0\DashCompany.AssemblyInfo.cs
+F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany\obj\Debug\net8.0\DashCompany.csproj.CoreCompileInputs.cache
+F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany\obj\Debug\net8.0\DashCompany.MvcApplicationPartsAssemblyInfo.cache
+F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany\obj\Debug\net8.0\DashCompany.RazorAssemblyInfo.cache
+F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany\obj\Debug\net8.0\DashCompany.RazorAssemblyInfo.cs
+F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany\obj\Debug\net8.0\DashCompany.sourcelink.json
+F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany\obj\Debug\net8.0\staticwebassets.build.json
+F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany\obj\Debug\net8.0\staticwebassets.development.json
+F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany\obj\Debug\net8.0\staticwebassets\msbuild.DashCompany.Microsoft.AspNetCore.StaticWebAssets.props
+F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany\obj\Debug\net8.0\staticwebassets\msbuild.build.DashCompany.props
+F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany\obj\Debug\net8.0\staticwebassets\msbuild.buildMultiTargeting.DashCompany.props
+F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany\obj\Debug\net8.0\staticwebassets\msbuild.buildTransitive.DashCompany.props
+F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany\obj\Debug\net8.0\staticwebassets.pack.json
+F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany\obj\Debug\net8.0\scopedcss\Pages\Shared\_Layout.cshtml.rz.scp.css
+F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany\obj\Debug\net8.0\scopedcss\bundle\DashCompany.styles.css
+F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany\obj\Debug\net8.0\scopedcss\projectbundle\DashCompany.bundle.scp.css
+F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany\obj\Debug\net8.0\DashComp.BD95B352.Up2Date
+F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany\obj\Debug\net8.0\DashCompany.dll
+F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany\obj\Debug\net8.0\refint\DashCompany.dll
+F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany\obj\Debug\net8.0\DashCompany.pdb
+F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany\obj\Debug\net8.0\DashCompany.genruntimeconfig.cache
+F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany\obj\Debug\net8.0\ref\DashCompany.dll

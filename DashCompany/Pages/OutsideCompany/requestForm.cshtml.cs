@@ -43,11 +43,13 @@ namespace DashCompany.Pages.OutsideCompany
 
         public IActionResult OnPost()
         {
-
+            // Insert user and company records
             _db.InsertUser(Address, PhoneNumber, Company_Email);
             _db.InsertInCC(Address, PhoneNumber, Company_Name, Company_Email, Commercial_Office_Name, Company_Type,
                             Foreign_Contribution_Percent, Company_Status_Directors, Board_Status, Commercial_Record_History);
 
+            // Insert service record
+            _db.InsertService(Service, Company_Email);
 
             return RedirectToPage("/OutsideCompany/Client_Tracking");
         }

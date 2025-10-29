@@ -1,0 +1,131 @@
+is_global = true
+build_property.TargetFramework = net8.0
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.RootNamespace = DashCompany
+build_property.RootNamespace = DashCompany
+build_property.ProjectDir = F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 8.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = F:\Zewail\Year 2\Database Management System (CIE 206)\DashCompany\DashCompany
+build_property._RazorSourceGeneratorDebug = 
+
+[F:/Zewail/Year 2/Database Management System (CIE 206)/DashCompany/DashCompany/Pages/Admin/adminMain.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cYWRtaW5NYWluLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[F:/Zewail/Year 2/Database Management System (CIE 206)/DashCompany/DashCompany/Pages/Admin/create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cY3JlYXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[F:/Zewail/Year 2/Database Management System (CIE 206)/DashCompany/DashCompany/Pages/Admin/update.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cdXBkYXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[F:/Zewail/Year 2/Database Management System (CIE 206)/DashCompany/DashCompany/Pages/Error.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRXJyb3IuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[F:/Zewail/Year 2/Database Management System (CIE 206)/DashCompany/DashCompany/Pages/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[F:/Zewail/Year 2/Database Management System (CIE 206)/DashCompany/DashCompany/Pages/InsideCompany/Accountant/accMain.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcSW5zaWRlQ29tcGFueVxBY2NvdW50YW50XGFjY01haW4uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[F:/Zewail/Year 2/Database Management System (CIE 206)/DashCompany/DashCompany/Pages/InsideCompany/Lawyer/Bills.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcSW5zaWRlQ29tcGFueVxMYXd5ZXJcQmlsbHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[F:/Zewail/Year 2/Database Management System (CIE 206)/DashCompany/DashCompany/Pages/InsideCompany/Lawyer/lwyMain.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcSW5zaWRlQ29tcGFueVxMYXd5ZXJcbHd5TWFpbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[F:/Zewail/Year 2/Database Management System (CIE 206)/DashCompany/DashCompany/Pages/InsideCompany/Manager/mngFinancial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcSW5zaWRlQ29tcGFueVxNYW5hZ2VyXG1uZ0ZpbmFuY2lhbC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[F:/Zewail/Year 2/Database Management System (CIE 206)/DashCompany/DashCompany/Pages/InsideCompany/Manager/mngMain.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcSW5zaWRlQ29tcGFueVxNYW5hZ2VyXG1uZ01haW4uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[F:/Zewail/Year 2/Database Management System (CIE 206)/DashCompany/DashCompany/Pages/InsideCompany/Statistics/Statistics.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcSW5zaWRlQ29tcGFueVxTdGF0aXN0aWNzXFN0YXRpc3RpY3MuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[F:/Zewail/Year 2/Database Management System (CIE 206)/DashCompany/DashCompany/Pages/OutsideCompany/Client_Login.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcT3V0c2lkZUNvbXBhbnlcQ2xpZW50X0xvZ2luLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[F:/Zewail/Year 2/Database Management System (CIE 206)/DashCompany/DashCompany/Pages/OutsideCompany/Client_Tracking.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcT3V0c2lkZUNvbXBhbnlcQ2xpZW50X1RyYWNraW5nLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[F:/Zewail/Year 2/Database Management System (CIE 206)/DashCompany/DashCompany/Pages/OutsideCompany/fillNewPass.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcT3V0c2lkZUNvbXBhbnlcZmlsbE5ld1Bhc3MuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[F:/Zewail/Year 2/Database Management System (CIE 206)/DashCompany/DashCompany/Pages/OutsideCompany/forgetCode.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcT3V0c2lkZUNvbXBhbnlcZm9yZ2V0Q29kZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[F:/Zewail/Year 2/Database Management System (CIE 206)/DashCompany/DashCompany/Pages/OutsideCompany/forgetPage.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcT3V0c2lkZUNvbXBhbnlcZm9yZ2V0UGFnZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[F:/Zewail/Year 2/Database Management System (CIE 206)/DashCompany/DashCompany/Pages/OutsideCompany/login.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcT3V0c2lkZUNvbXBhbnlcbG9naW4uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[F:/Zewail/Year 2/Database Management System (CIE 206)/DashCompany/DashCompany/Pages/OutsideCompany/makeService.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcT3V0c2lkZUNvbXBhbnlcbWFrZVNlcnZpY2UuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[F:/Zewail/Year 2/Database Management System (CIE 206)/DashCompany/DashCompany/Pages/OutsideCompany/requestForm.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcT3V0c2lkZUNvbXBhbnlccmVxdWVzdEZvcm0uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[F:/Zewail/Year 2/Database Management System (CIE 206)/DashCompany/DashCompany/Pages/OutsideCompany/signUp.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcT3V0c2lkZUNvbXBhbnlcc2lnblVwLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[F:/Zewail/Year 2/Database Management System (CIE 206)/DashCompany/DashCompany/Pages/OutsideCompany/welcome.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcT3V0c2lkZUNvbXBhbnlcd2VsY29tZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[F:/Zewail/Year 2/Database Management System (CIE 206)/DashCompany/DashCompany/Pages/OutsideCompany/Welcome_Client.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcT3V0c2lkZUNvbXBhbnlcV2VsY29tZV9DbGllbnQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[F:/Zewail/Year 2/Database Management System (CIE 206)/DashCompany/DashCompany/Pages/Shared/customLayout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU2hhcmVkXGN1c3RvbUxheW91dC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[F:/Zewail/Year 2/Database Management System (CIE 206)/DashCompany/DashCompany/Pages/Shared/lwyLayout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU2hhcmVkXGx3eUxheW91dC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[F:/Zewail/Year 2/Database Management System (CIE 206)/DashCompany/DashCompany/Pages/Shared/_ValidationScriptsPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[F:/Zewail/Year 2/Database Management System (CIE 206)/DashCompany/DashCompany/Pages/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[F:/Zewail/Year 2/Database Management System (CIE 206)/DashCompany/DashCompany/Pages/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[F:/Zewail/Year 2/Database Management System (CIE 206)/DashCompany/DashCompany/Pages/Shared/_Layout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU2hhcmVkXF9MYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = b-6golrqxswa

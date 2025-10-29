@@ -1,0 +1,79 @@
+﻿@page
+@model DashCompany.Pages.OutsideCompany.makeServiceModel
+@{
+    ViewData["Title"] = "User Information Form";
+    Layout = "~/Pages/Shared/customLayout.cshtml";
+}
+<div>
+    <head>
+        <title>Request Form</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                background-image: url('/res/form.jpg');
+                background-size: cover;
+                background-repeat: no-repeat;
+                margin: 0;
+                padding: 20px;
+            }
+
+            form {
+                max-width: 600px;
+                margin: 0 auto;
+                background-color: rgba(255, 255, 255, 0.7); /* Adjust alpha value for transparency */
+                border-radius: 8px;
+                box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+                padding: 40px;
+            }
+
+            h2 {
+                margin-bottom: 20px;
+                color: #333;
+            }
+
+            input[type="text"],
+            select,
+            input[type="number"] {
+                width: 100%;
+                padding: 10px;
+                margin-bottom: 20px;
+                border: 1px solid #ccc;
+                border-radius: 4px;
+                font-size: 16px;
+            }
+
+            button {
+                background-color: #6C522E;
+                color: #fff;
+                padding: 12px 20px;
+                border: none;
+                border-radius: 4px;
+                font-size: 16px;
+                cursor: pointer;
+            }
+
+                button:hover {
+                    background-color: #B8996F;
+                }
+        </style>
+    </head>
+    <body>
+        <form method="post">
+            <h2>Request Form</h2>
+            <div class="form-floating mb-3">
+                <select class="form-select" id="Service" asp-for="@Model.Service" required>
+                    <option value="">Choose a Service</option>
+                    <option value="Corporate Finance">Corporate Finance</option>
+                    <option value="Corporate Governance">Corporate Governance</option>
+                    <option value="Corporate Restructuring and Reorganization">Corporate Restructuring and Reorganization</option>
+                    <option value="Incorporation and Business Formation">Incorporation and Business Formation</option>
+                    <option value="Intellectual Property Transactions">Intellectual Property Transactions</option>
+                    <option value="Mergers and Acquisitions (M&A)">Mergers and Acquisitions (M&A)</option>
+                </select>
+                <label for="Service">Choose a Service:</label>
+            </div>
+
+            <button type="submit">Submit</button>
+        </form>
+    </body>
+</div>
